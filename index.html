@@ -1,0 +1,4100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>大家想對妳說的話 · 寂光知心</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="聽眾留給《寂光知心》Dai Ying 的訊息集。共 117 則留言，來自 Firstory、Apple Podcasts、Spotify。">
+<style>
+:root {
+  --ground: #F6EFDF;
+  --elev: #EFE6D0;
+  --elev-2: #E7DBBC;
+  --text: #26211A;
+  --text-soft: #55493A;
+  --whisper: #8A7E67;
+  --hair: #D8C9A5;
+  --accent: #9C6A26;
+  --accent-deep: #7A511A;
+  --font-serif: "Songti TC", "STSong", "LiSong Pro", "PMingLiU", "SimSun", serif;
+  --font-sans: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+:root[data-theme="dark"] {
+  --ground: #17140F;
+  --elev: #1F1B15;
+  --elev-2: #28221B;
+  --text: #ECE3CE;
+  --text-soft: #B8AC93;
+  --whisper: #7A6E58;
+  --hair: #322B22;
+  --accent: #CE9F5B;
+  --accent-deep: #A87A3A;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-serif);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt";
+  overflow: hidden;
+}
+.h-sans, .sans { font-family: var(--font-sans); font-weight: 500; }
+.h-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Top nav */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: color-mix(in oklab, var(--ground) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+.topnav__brand { color: var(--text); text-decoration: none; letter-spacing: 0.24em; }
+.topnav__tabs { display: flex; gap: 18px; }
+.topnav__tabs a { color: var(--whisper); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
+.topnav__tabs a:hover, .topnav__tabs a.active { color: var(--accent); border-bottom-color: var(--accent); }
+.topnav__theme {
+  background: transparent; border: 1px solid var(--hair);
+  color: var(--whisper); padding: 4px 10px; border-radius: 999px;
+  font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.16em;
+  cursor: pointer;
+}
+.topnav__theme:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Progress bar */
+.progress {
+  position: fixed; top: 46px; left: 0; height: 2px;
+  background: var(--accent);
+  z-index: 21;
+  transition: width 0.2s ease;
+  width: 0;
+}
+
+/* Scroller */
+.scroller {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  padding-top: 47px; /* clear topnav */
+}
+@supports (padding: env(safe-area-inset-bottom)) {
+  .scroller { padding-bottom: env(safe-area-inset-bottom); }
+}
+.snap-card {
+  min-height: calc(100vh - 47px);
+  scroll-snap-align: start;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 32px 40px;
+}
+
+/* Cover */
+.cover-inner { max-width: 480px; width: 100%; text-align: left; }
+.cover-masthead {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--whisper);
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--text);
+  display: flex; justify-content: space-between;
+}
+.cover-title {
+  margin: 40px 0 8px;
+  font-size: clamp(44px, 10vw, 60px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+.cover-subtitle {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-soft);
+  letter-spacing: 0.08em;
+  margin-bottom: 32px;
+}
+.cover-facts {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+  margin-bottom: 32px;
+}
+.cover-fact { padding: 14px 12px; border-right: 1px solid var(--hair); }
+.cover-fact:last-child { border-right: none; }
+.cover-fact .n { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cover-fact .l {
+  display: block; margin-top: 4px;
+  font-family: var(--font-sans); font-size: 10px;
+  letter-spacing: 0.2em; color: var(--whisper);
+  text-transform: uppercase;
+}
+.cover-toc-label {
+  font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.28em;
+  color: var(--whisper); text-transform: uppercase; margin-bottom: 12px;
+}
+.cover-toc { list-style: none; margin: 0 0 32px; padding: 0; }
+.cover-toc li {
+  display: grid; grid-template-columns: 20px 1fr auto;
+  gap: 12px; padding: 8px 0;
+  border-bottom: 1px dotted var(--hair);
+  font-size: 14px;
+}
+.cover-toc li .rm {
+  font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em;
+  color: var(--accent);
+}
+.cover-toc li .p {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--whisper); font-variant-numeric: tabular-nums;
+}
+.cover-continue {
+  margin-top: 20px; padding-top: 12px;
+  border-top: 1px solid var(--text);
+  display: flex; justify-content: space-between;
+  font-family: var(--font-sans); font-size: 10px;
+  letter-spacing: 0.28em; color: var(--whisper);
+  text-transform: uppercase;
+}
+.cover-continue .arrow { color: var(--accent); }
+
+/* Message card */
+.msg-inner { max-width: 540px; width: 100%; }
+.msg-seq {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 20px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.msg-seq .n {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.msg-seq .of {
+  font-family: var(--font-sans); font-size: 10px;
+  letter-spacing: 0.24em; color: var(--whisper);
+  text-transform: uppercase;
+}
+.msg-title {
+  font-size: 18px;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: 0.04em;
+}
+.msg-title .msg-stars { color: var(--accent); margin-left: 8px; font-size: 12px; letter-spacing: 0.1em; }
+.msg-body {
+  font-size: clamp(18px, 3.6vw, 22px);
+  line-height: 1.95;
+  color: var(--text);
+  letter-spacing: 0.03em;
+  text-wrap: pretty;
+  margin-bottom: 32px;
+}
+.msg-meta {
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.msg-author {
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.msg-origin {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--whisper);
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+.msg-origin .msg-platform {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--text-soft); margin-right: 6px;
+}
+.msg-origin .msg-sep { color: var(--hair); margin: 0 8px; }
+.msg-origin .msg-ep {
+  color: var(--text-soft);
+  font-family: var(--font-serif);
+  font-size: 13px;
+}
+.msg-origin .msg-date { color: var(--whisper); }
+.pi { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; }
+.pi-small { width: 11px; height: 11px; vertical-align: -1px; }
+
+/* End card for reading */
+.end-card { text-align: center; }
+.end-card .n {
+  font-family: var(--font-mono); font-size: 48px;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+  display: block; margin-bottom: 8px;
+}
+.end-card p {
+  font-family: var(--font-sans); font-size: 13px;
+  color: var(--text-soft); letter-spacing: 0.06em;
+  margin: 20px auto; max-width: 320px; line-height: 1.9;
+}
+.end-card a {
+  display: inline-block; margin-top: 20px; padding: 10px 20px;
+  border: 1px solid var(--accent); color: var(--accent);
+  text-decoration: none; font-family: var(--font-sans);
+  font-size: 12px; letter-spacing: 0.24em;
+  border-radius: 999px;
+}
+.end-card a:hover { background: var(--accent); color: var(--ground); }
+
+/* Episodes section (non-snapping continuation) */
+.section-plain {
+  scroll-snap-align: start;
+  padding: 60px 24px 40px;
+  min-height: auto;
+  display: block;
+}
+.section-heading {
+  padding: 0 8px 12px;
+  border-bottom: 2px solid var(--text);
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 20px;
+}
+.section-heading .h { font-size: 24px; letter-spacing: 0.04em; }
+.section-heading .sub {
+  font-family: var(--font-sans); font-size: 10px;
+  letter-spacing: 0.24em; color: var(--whisper);
+  text-transform: uppercase;
+}
+.section-inner { max-width: 700px; margin: 0 auto; }
+.section-roman {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* Season header */
+.season-header {
+  padding: 40px 8px 12px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 8px;
+}
+.season-mark {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--accent);
+  padding: 3px 8px;
+  border: 1px solid var(--accent);
+  margin-bottom: 8px;
+}
+.season-name { font-size: 22px; letter-spacing: 0.04em; }
+.season-desc {
+  font-family: var(--font-sans); font-size: 12px;
+  color: var(--text-soft); letter-spacing: 0.04em;
+  margin-top: 6px; max-width: 500px; line-height: 1.7;
+}
+
+/* Episode row (details/summary) */
+.ep {
+  border-bottom: 1px dotted var(--hair);
+}
+.ep-summary {
+  padding: 16px 8px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  cursor: pointer;
+  list-style: none;
+}
+.ep-summary::-webkit-details-marker { display: none; }
+.ep-summary::before {
+  content: "＋"; font-family: var(--font-sans); font-size: 12px;
+  color: var(--whisper); grid-column: 1; width: 20px; text-align: center;
+}
+.ep[open] > .ep-summary::before { content: "−"; color: var(--accent); }
+.ep-summary:hover .ep-title { color: var(--accent); }
+.ep-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--whisper);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+.ep-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.ep-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--whisper);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ep-detail {
+  padding: 8px 8px 24px 44px;
+  background: var(--elev);
+  margin: 0 -8px;
+  display: grid; gap: 20px;
+}
+.ep[open] > .ep-detail {
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.ep-block h4 {
+  font-family: var(--font-sans);
+  font-size: 10px; letter-spacing: 0.28em;
+  color: var(--whisper); text-transform: uppercase;
+  font-weight: 500; margin: 0 0 8px;
+}
+.ep-block p {
+  margin: 0;
+  font-size: 14px; line-height: 1.85;
+  color: var(--text-soft);
+  letter-spacing: 0.02em;
+}
+.ep-timing {
+  margin-top: 8px;
+  font-family: var(--font-sans); font-size: 11px;
+  color: var(--whisper); letter-spacing: 0.1em;
+}
+.ep-block ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.ep-block ul li {
+  font-size: 13px; line-height: 1.7; color: var(--text-soft);
+  padding-left: 14px; position: relative; letter-spacing: 0.02em;
+}
+.ep-block ul li::before {
+  content: "—"; position: absolute; left: 0; color: var(--accent);
+}
+.ep-comment {
+  padding: 12px 14px;
+  background: var(--ground);
+  border-left: 2px solid var(--accent-deep);
+  margin-bottom: 8px;
+}
+.ep-comment p {
+  color: var(--text); margin: 0 0 6px;
+  font-size: 14px; line-height: 1.7; font-family: var(--font-serif);
+}
+.ep-comment-who {
+  font-family: var(--font-sans);
+  font-size: 10px; color: var(--whisper);
+  letter-spacing: 0.14em;
+}
+
+/* Index */
+.idx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--hair);
+  margin-top: 12px;
+}
+.idx-item {
+  padding: 10px 12px;
+  border-bottom: 1px dotted var(--hair);
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 12px;
+}
+.idx-name { font-size: 14px; color: var(--text); }
+.idx-count {
+  font-family: var(--font-mono);
+  font-size: 10px; color: var(--whisper);
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+.idx-total {
+  display: inline-block;
+  background: var(--elev-2);
+  color: var(--accent-deep);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+/* Colophon */
+.colophon {
+  padding: 60px 24px 80px;
+  text-align: center;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.colophon .divider {
+  width: 40px; height: 1px;
+  background: var(--accent); margin: 24px auto;
+}
+.colophon h3 {
+  font-size: 18px; font-weight: 400;
+  letter-spacing: 0.16em; margin: 0 0 16px;
+}
+.colophon p {
+  font-family: var(--font-sans);
+  font-size: 12px; line-height: 2;
+  color: var(--text-soft); letter-spacing: 0.04em;
+  margin: 0 0 12px;
+}
+.colophon .stamp {
+  margin-top: 40px;
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.24em;
+  color: var(--whisper);
+}
+
+@media (max-width: 640px) {
+  .snap-card { padding: 24px 20px 32px; }
+  .cover-title { font-size: 44px; }
+  .cover-toc-label { margin-top: 20px; }
+  .section-plain { padding: 40px 16px 32px; }
+  .ep-detail { padding-left: 32px; }
+  .topnav { padding: 10px 16px; font-size: 10px; }
+  .topnav__tabs { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller { scroll-behavior: auto; }
+  .progress { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-firstory" viewBox="0 0 70 70" preserveAspectRatio="xMidYMin meet">
+      <circle fill="#fb355e" cx="35" cy="35" r="34"/>
+      <path fill="#fff" d="M54.7 29s-2.4-2.4-10.8-2.4h-8.3q-4.6-.1-7.3-3.3l-.2-.3a10 10 0 0 1-2-6h19c5.3 0 9.6 4.3 9.6 9.6zM17 39.6c0-5.4 4.3-9.7 9.5-9.7h19.1a9.7 9.7 0 0 1-9.5 9.7h-8.4c-8 0-10.5 2.2-10.7 2.4zm4.5 3.1c-2.5 0-4.5 2.2-4.5 5 0 2.6 2 4.8 4.5 4.8s4.5-2.2 4.5-4.9-2-4.9-4.5-4.9"/>
+    </symbol>
+    <symbol id="icon-apple" viewBox="0 0 96 96">
+      <image href="data:image/png;base64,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" width="96" height="96"/>
+    </symbol>
+    <symbol id="icon-spotify" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+      <path fill="#fff" d="M17.7 15.6c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.2-1-.4.1-.7-.1-.8-.5-.1-.4.1-.7.5-.8 3.9-.9 7.4-.5 10.1 1.2.3.2.4.6.2.9zm1.4-2.9c-.2.4-.7.5-1.1.3-2.8-1.7-7.1-2.2-10.4-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.8-1.1 8.5-.6 11.7 1.4.4.2.5.7.3 1zm.1-3c-3.4-2-9-2.2-12.2-1.2-.5.2-1.1-.1-1.2-.6-.2-.5.1-1.1.6-1.2 3.7-1.1 9.8-.9 13.8 1.5.5.3.6.9.3 1.4-.3.4-.9.6-1.3.1z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="topnav">
+  <a class="topnav__brand" href="#cover">寂光知心</a>
+  <div class="topnav__tabs">
+    <a href="#read">逐則</a>
+    <a href="#episodes">依集數</a>
+    <a href="#idx">索引</a>
+  </div>
+  <button class="topnav__theme" onclick="toggleTheme()">明／暗</button>
+</nav>
+
+<div class="progress" id="progress"></div>
+
+<main class="scroller" id="scroller">
+
+  <!-- COVER -->
+  <section class="snap-card" id="cover">
+    <div class="cover-inner">
+      <div class="cover-masthead">
+        <span>寂光知心 · 一冊</span>
+        <span>2026 · 07</span>
+      </div>
+      <h1 class="cover-title">大家想對<br>妳說的話</h1>
+      <div class="cover-subtitle">聽眾留給 Dai Ying 的訊息集</div>
+
+      <div class="cover-facts">
+        <div class="cover-fact"><span class="n">117</span><span class="l">則留言</span></div>
+        <div class="cover-fact"><span class="n">32</span><span class="l">集節目</span></div>
+        <div class="cover-fact"><span class="n">3</span><span class="l">平台</span></div>
+      </div>
+
+      <div class="cover-toc-label">目次</div>
+      <ol class="cover-toc">
+        <li><span class="rm">I</span><span>逐則翻閱</span><span class="p">117 則</span></li>
+        <li><span class="rm">II</span><span>依集數編排</span><span class="p">32 集</span></li>
+        <li><span class="rm">III</span><span>留言者索引</span><span class="p">111 位</span></li>
+        <li><span class="rm">IV</span><span>冊末</span><span class="p">—</span></li>
+      </ol>
+
+      <div class="cover-continue">
+        <span>Firstory · Apple Podcasts · Spotify</span>
+        <span class="arrow">↓ 開始翻閱</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- READING (117 cards) -->
+  <span id="read"></span>
+  
+    <article class="snap-card msg" id="msg-1">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">001</span></div>
+        <div class="msg-title">「雖然身體可能很渺小但內心一定可以很強大！」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">從5/5開始住院化療，要先祝福您化療成功！<br>真的好勇敢好辛苦，但一切都會過去，對嗎<br>或許很多人很難能體會那種痛苦..<br>能體會那種我們已經長大了，但卻連自理能力都沒有的狀況。<br>可是真的很謝謝您分享這一切、這一路的心路歷程，讓我們更能從您的聲音跟文字去體會。<br>或許透過您的紀錄，除了能讓您在未來回首過去時，能發現自己原來 這麼厲害的面對了！<br>也能讓我們這些聽眾，更珍惜日常，讓我們知道現在所擁有的一切並不是理所當然。<br><br>聽完您的分享我變得更珍惜現在、更重視自己的身體，以及在生命中的發生的所有美好。<br>謝謝您❤️<br><br>請您在可以的狀態下繼續分享，不舒服就暫停<br>相信等您逐漸恢復健康之後，會再繼續紀錄的！<br>加油！！！祝化療成功，打敗病魔💪</div>
+        <div class="msg-meta">
+          <div class="msg-author">sophiaqqlin</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-2">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">002</span></div>
+        
+        <div class="msg-body">聲音好有磁性好好聽😊<br>小朋友一定會為媽媽的堅強感到驕傲的，因為媽媽未來還要陪伴孩子走很多很多的路，感謝分享🥹，推薦葉子老師猿猴式超慢跑，老師幫助很多不同愛細胞病人，都康復了，每天簡單的猿猴式超慢跑持續做，就能讓身體還氧恢復平衡https://youtu.be/0GvE5UxE_9E<br>運動真的很重要，<br>相信會關關都過的，<br>孩子最堅強的媽媽，<br>一定會讓身體恢復平衡、恢復健康的<br>期待下一次的分享💖<br>堅持到最後，不放棄的心<br>每一關都會順利過關的<br>加油💪加油💪加油</div>
+        <div class="msg-meta">
+          <div class="msg-author">曾家打氣團 ，加油💪加油💪加油</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·01·08</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-3">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">003</span></div>
+        
+        <div class="msg-body">今天，我從你身上學到了一件事。<br>原來真正的勇敢，不是沒有疼痛，而是在疼痛中，依然選擇相信、選擇前進。<br>聽完你的聲音，我也重新找回了自己的力量。<br>那些曾經讓我煩惱的事，沒有消失，但我知道自己可以更勇敢地面對。<br>你正在努力療癒自己，也正在無形中療癒、鼓舞著身邊的每一個人。<br>願這份力量，也回到你身上，陪你一步一步走向康復</div>
+        <div class="msg-meta">
+          <div class="msg-author">林靜佳</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·29</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-4">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">004</span></div>
+        
+        <div class="msg-body">謝謝你錄下了《當宇宙替你重新排程》。我現在也面臨了類似的情況，原本應該積極求職的時候，卻因為身體狀況而慢下來，讓我很常陷入自責跟負面。聽完這集之後，我想試看看你說的「相信宇宙的安排」，願你平安舒適。</div>
+        <div class="msg-meta">
+          <div class="msg-author">A</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-5">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">005</span></div>
+        
+        <div class="msg-body">化療的過程真的不是三言兩語可以形容的，我姑姑乳癌，沒有子女、先生的她，自己跑醫院治療，自己一個人住院，雖然她大剌剌的，但只能跟她通話的我感到非常心疼😭希望妳也能保持樂觀的心情，也祝妳早日康復！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Nini</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-6">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">006</span></div>
+        <div class="msg-title">「很溫柔的聲音」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">這個聲音很溫柔，也很勇敢。身為兩寶爸焦頭爛額的我，即將迎來老三，想到也是有點頭皮發麻。不過看你這麼勇敢面對這一切，好像我的困境也算不得什麼。謝謝你把自己剖開跟大家分享同時溫暖別人。</div>
+        <div class="msg-meta">
+          <div class="msg-author">Ding117</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-7">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">007</span></div>
+        
+        <div class="msg-body">加油！希望妳能撐過去！<br>很感謝妳分享妳的經歷，我有個很久沒見面的媽媽，聽說她得了癌症，我不知道的癌症會那麼痛苦，雖然很恨她，但在這幾年已經慢慢釋懷了，也希望她也能夠撐過去好好的。</div>
+        <div class="msg-meta">
+          <div class="msg-author">Luna</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-8">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">008</span></div>
+        
+        <div class="msg-body">透過你的言語能深刻感受到你在對抗病情的情緒<br>對於疼痛的敘述真的感覺震撼<br>很開心的你身邊有很多人愛著你<br>你的podcast 很好聽<br>我邊吃飯邊聽<br>5月的podcast 沒有不穩定喔</div>
+        <div class="msg-meta">
+          <div class="msg-author">匿名</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-9">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">009</span></div>
+        
+        <div class="msg-body">很心疼也很佩服妳的堅強與勇敢，讓我能感同身受妳經歷的一切，謝謝妳願意跟大家分享最真實的感覺，真心祝福希望妳能繼續加油、保持樂觀，要記得身邊的人一定很愛妳，妳不是一個人❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">Doreen</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-10">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">010</span></div>
+        
+        <div class="msg-body">妳真的很棒 心態很強大 相信心態跟毅力一定可以度過難關 謝謝妳訴說這些經歷 我認為身體是渺小的 因為會感受疼痛跟無力 但靈魂是強大的 是妳讓我相信心理的力量 謝謝妳</div>
+        <div class="msg-meta">
+          <div class="msg-author">Niko</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-11">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">011</span></div>
+        
+        <div class="msg-body">加油加油！你真的很棒！<br>聽到妳在治療時的辛苦過程，想到了家裡人在治療時也是走過了如此相似的路，一時間感到了無比的想念<br>希望妳能治療順利，我會在心裡為你加油打氣！<br></div>
+        <div class="msg-meta">
+          <div class="msg-author">豆腐</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-12">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">012</span></div>
+        
+        <div class="msg-body">朋友分享的，聽完後覺得不想說什麼打氣的話，很開心你能錄音分享過程，也很喜歡這樣的你，相信一定能給現在或未來聽到的人滿滿的力量，真心祝福你與你的家人，你們都好棒❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">Jin君</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-13">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">013</span></div>
+        <div class="msg-title">「加油！」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">治療的過程當中真的很勇敢的面對，當在黑暗當中時，也不必勉強自己要多正向，只要持續的相信自己，把握當下，每天都找個自己喜歡的小事情做吧！像是想吃的，想看的小影片～～</div>
+        <div class="msg-meta">
+          <div class="msg-author">天秤座的CC</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-14">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">014</span></div>
+        <div class="msg-title">「祝福妳克服萬難 健康平安」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">妳很堅強，也很勇敢，在遭遇這樣的苦痛還能整理好心情與大家分享，不是一般人能做到的事。妳的聲音很溫和，很好聽，能讓人感到力量。祈求菩薩的保佑，祝妳早日恢復健康。</div>
+        <div class="msg-meta">
+          <div class="msg-author">Ronytsai</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-15">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">015</span></div>
+        <div class="msg-title">「來幫你加加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">辛苦你了，保持樂觀你會越來越好的沒問題！<br>不用勉強自己散播正能量，好好的釋放妳的情緒，陌生人路過會好好聽你說👍 努力不會背叛你！ 要好好加油撐下去</div>
+        <div class="msg-meta">
+          <div class="msg-author">許帕克</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-16">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">016</span></div>
+        
+        <div class="msg-body">昨天聽到這集<br>今天遇到一個不明白的挫折<br>讓我想起這集說到的小天使<br>逐漸能接受這個不明所以的轉折<br>原本忿忿不平的情緒得到釋放<br>很感謝你的分享！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Shane</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·03</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-17">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">017</span></div>
+        
+        <div class="msg-body">聽到妳錄製podcast 的住院過程，在這過程中有多少的身心的不適，詳細的訴說經驗過程，讓人不捨，謝謝妳的紀錄，更希望妳能可以好起來❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">Sylvia</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-18">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">018</span></div>
+        <div class="msg-title">「超讚內容」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝你的分享<br>陪媽媽抗癌已經一段時間<br>開始聽你的頻道後媽媽也覺得好像有人在陪他一起度過<br>整個人精神食欲也很穩定<br>希望你們都能一起康復！</div>
+        <div class="msg-meta">
+          <div class="msg-author">An Ting Huang</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-19">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">019</span></div>
+        
+        <div class="msg-body">感謝你的分享 讓我知道患者的心情 知道原來一路走來不容易 不論有多少人聴到你的分享 你的善舉已經在宇宙中留下足跡 你的勇敢鼓勵了所有人</div>
+        <div class="msg-meta">
+          <div class="msg-author">Ling</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·03</span><span class="msg-sep">·</span><span class="msg-ep">S2E8_滿滿的感恩</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-20">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">020</span></div>
+        
+        <div class="msg-body">生病的時候，也是大休息的時候，這時候好好依賴別人，這樣以後你以後也能讓別人依賴你。<br><br>你很棒！謝謝你的分享。讓大家了解化療的過程。🫂</div>
+        <div class="msg-meta">
+          <div class="msg-author">CMW</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-21">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">021</span></div>
+        
+        <div class="msg-body">妳太棒了！在這麼疼痛及辛苦的治療過程中還這麼堅強！佩服佩服！家人目前也在治療中，在治療過程中希望我能給予妳更多的勇氣喔！加油！</div>
+        <div class="msg-meta">
+          <div class="msg-author">嵐</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-22">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">022</span></div>
+        
+        <div class="msg-body">雖然我們未曾相識，但看見妳的故事，很想送上祝福。願妳今天比昨天少一點疼痛、多一點平靜；願妳知道，有許多人正在遠方默默為妳祝福。</div>
+        <div class="msg-meta">
+          <div class="msg-author">Dana</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-23">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">023</span></div>
+        
+        <div class="msg-body">覺得妳真的很勇敢！從妳的podcast 得到很多能量，我的媽媽今年也是癌症生病很辛苦，陪著走過這些路真的覺得很不容易QQ </div>
+        <div class="msg-meta">
+          <div class="msg-author">Alice Huang</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-24">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">024</span></div>
+        
+        <div class="msg-body">聽妳的敘述像身歷其境一樣地疼痛，同時對於要實際面對這一切的妳感到欽佩，妳好勇敢！喜歡妳願意跟我們分享妳的經歷😭😭 加油！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Jennius</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-25">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">025</span></div>
+        
+        <div class="msg-body">好有共感~我也記得用鼻胃管餵爸爸營養品的日子，可惜我的父親最後沒能走出醫院~<br>身為媽媽又罹癌的我們，為自己也為孩子加油!</div>
+        <div class="msg-meta">
+          <div class="msg-author">亮</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·03·26</span><span class="msg-sep">·</span><span class="msg-ep">S2E4_面對恐懼才能升起信心</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-26">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">026</span></div>
+        
+        <div class="msg-body">Hi!想跟你說你的聲音好好聽～身邊有家人得過癌症，心路歷程跟你都好像，真心希望你可以一切健康平安，因為你是如此勇敢強大🥰</div>
+        <div class="msg-meta">
+          <div class="msg-author">EJ</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-27">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">027</span></div>
+        <div class="msg-title">「妳已被幸運小貓眷顧！」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝妳勇敢分享這段充滿疼痛辛苦但很堅強的歷程，妳的靈魂正在閃閃發光，願妳平安健康，用宇宙的力量祝福妳早日康復！！！</div>
+        <div class="msg-meta">
+          <div class="msg-author">幸運小貓</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-28">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">028</span></div>
+        <div class="msg-title">「祝福妳早日康復」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">你好這是我第一次在podcast留言，真心希望妳能健康恢復，在podcast裡面告訴大家你經歷這一切後康復的想法</div>
+        <div class="msg-meta">
+          <div class="msg-author">wtlua</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-29">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">029</span></div>
+        
+        <div class="msg-body">雖然素昧平生，但是我聽到妳的聲音了。對抗病痛的這條路很辛苦，那怕只有一絲希望，也誠心祝福妳能夠康復。</div>
+        <div class="msg-meta">
+          <div class="msg-author">簡哲</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-30">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">030</span></div>
+        
+        <div class="msg-body">加油！謝謝勇敢的妳在這麼艱難的時刻，還可以和大家分享妳的所有抗癌歷程，祝福妳一切都會愈來愈好的❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">Linda</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-31">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">031</span></div>
+        
+        <div class="msg-body">妳好勇敢，在病痛中，都不失希望，靜坐、拜懺、念佛，這些一定都有很大的幫助，真想給妳一個大擁抱!</div>
+        <div class="msg-meta">
+          <div class="msg-author">亮</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·03·26</span><span class="msg-sep">·</span><span class="msg-ep">S2E3_如何在病痛中提起正念</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-32">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">032</span></div>
+        <div class="msg-title">「❤️」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">很棒的探討， 有黑暗即有光明！<br>謝謝Dai Ying妳真的真的非常的棒！ 感謝妳給我們的啟發🥹</div>
+        <div class="msg-meta">
+          <div class="msg-author">Simon1646</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-33">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">033</span></div>
+        
+        <div class="msg-body">謝謝你的分享，好溫柔的聲音，但卻又能感受到你強韌的生命力，希望你一切都好，期待之後的更新🥰</div>
+        <div class="msg-meta">
+          <div class="msg-author">Wen.Ting</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-34">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">034</span></div>
+        <div class="msg-title">「好頻道需要大家支持！」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">對冥想、自我成長的話題很有興趣的我，聽到了這個完全是寶藏頻道！<br>作者一定會順順利利的！</div>
+        <div class="msg-meta">
+          <div class="msg-author">lpclpcc</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-35">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">035</span></div>
+        <div class="msg-title">「謝謝」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">我的母親也得了罕見疾病，聽著您的podcast讓自己好像獲得了一些安慰與鼓勵，謝謝你</div>
+        <div class="msg-meta">
+          <div class="msg-author">Sui Xei</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-36">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">036</span></div>
+        
+        <div class="msg-body">生病對於人們來說都是很難過的事 謝謝你透過自己讓我們能更有力量面對 希望你早日康復</div>
+        <div class="msg-meta">
+          <div class="msg-author">Angus</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-37">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">037</span></div>
+        <div class="msg-title">「加油！」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">感謝你的分享。每一字每一句都會為別人的生命帶來痕跡，希望能一直看到你的更新。</div>
+        <div class="msg-meta">
+          <div class="msg-author">hopelessannie</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-38">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">038</span></div>
+        
+        <div class="msg-body">很高興可以聽到分享，雖然身邊沒有太多的朋友是一樣的但是啟發了很多想法</div>
+        <div class="msg-meta">
+          <div class="msg-author">Mana</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-39">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">039</span></div>
+        
+        <div class="msg-body">聲音好溫柔 妳也好努力好努力 辛苦妳了<br>希望一切都能順順利利～加油💪</div>
+        <div class="msg-meta">
+          <div class="msg-author">rm0rm00626</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-40">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">040</span></div>
+        
+        <div class="msg-body">妳不是一個人在努力，很多人都在默默為妳加油。願妳今天比昨天舒服一點🙌</div>
+        <div class="msg-meta">
+          <div class="msg-author">臨立會</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-41">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">041</span></div>
+        
+        <div class="msg-body">感謝您的分享，很佩服您可以勇敢的面對病痛，請您繼續加油祝您平安健康</div>
+        <div class="msg-meta">
+          <div class="msg-author">Kellen</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-42">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">042</span></div>
+        
+        <div class="msg-body">這是我在Spotify 上的第一則留言 獻給你 因為我很期待更新！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Chang Nick</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-43">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">043</span></div>
+        
+        <div class="msg-body">身邊也有朋友經歷過化療，後面也有好轉，希望媽媽可以堅持下去💪</div>
+        <div class="msg-meta">
+          <div class="msg-author">Yen</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-44">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">044</span></div>
+        
+        <div class="msg-body">我很喜歡這一集的內容。<br>每個人都需要不計較結果的勇敢前行吧！</div>
+        <div class="msg-meta">
+          <div class="msg-author">方</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">25·08·18</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-45">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">045</span></div>
+        <div class="msg-title">「加油打氣」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">每個堅強的背後都需要很大的勇氣<br>你很棒，保持樂觀<br>要加油喔！</div>
+        <div class="msg-meta">
+          <div class="msg-author">閃退王978</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-46">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">046</span></div>
+        
+        <div class="msg-body">謝謝你的分享忍著不舒服，還能說出你的感受，真的很勇敢面對一切</div>
+        <div class="msg-meta">
+          <div class="msg-author">Ling</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-47">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">047</span></div>
+        <div class="msg-title">「謝謝你」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝你的分享，世界正是由一點點的善推著慢慢地往前進，加油！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Letterchen</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-48">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">048</span></div>
+        
+        <div class="msg-body">祝福妳！感謝妳把經歷的心路歷程分享給大家！妳好棒好勇敢！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Ysp</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-49">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">049</span></div>
+        <div class="msg-title">「擁癌媽媽加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">請一點要加油，相信自己相信光<br>繼續傳遞很多溫暖很多愛</div>
+        <div class="msg-meta">
+          <div class="msg-author">摸摸モモ</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-50">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">050</span></div>
+        <div class="msg-title">「無題」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">人生都是無題，可是心中有滿滿的回憶還有愛，這已足夠。</div>
+        <div class="msg-meta">
+          <div class="msg-author">捌零壹壹壹捌</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-51">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">051</span></div>
+        
+        <div class="msg-body">辛苦妳了<br>這是一場漫長的戰爭<br>誠摯地希望妳能贏！</div>
+        <div class="msg-meta">
+          <div class="msg-author">匿名</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-52">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">052</span></div>
+        <div class="msg-title">「真的很推薦！！」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝你的聲音，溫暖了我！你就像黑暗中最亮的星星💫</div>
+        <div class="msg-meta">
+          <div class="msg-author">Qqqqkkoij</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-53">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">053</span></div>
+        <div class="msg-title">「Excellent」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">好棒的podcast. 我唯一不用高倍聽的節目</div>
+        <div class="msg-meta">
+          <div class="msg-author">Johnnytedd</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-54">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">054</span></div>
+        <div class="msg-title">「加油聲」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">媽媽你很勇敢，並且能上來分享更是有勇氣，加油👏</div>
+        <div class="msg-meta">
+          <div class="msg-author">劉威威先生</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-55">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">055</span></div>
+        
+        <div class="msg-body">加油<br>妳很勇敢了<br>雖然很辛苦<br>但請妳不要放棄</div>
+        <div class="msg-meta">
+          <div class="msg-author">匿名</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-56">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">056</span></div>
+        
+        <div class="msg-body">從收聽中，感覺到你的勇氣。這份勇氣也鼓勵我!</div>
+        <div class="msg-meta">
+          <div class="msg-author">Linus</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-57">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">057</span></div>
+        <div class="msg-title">「加油 你好棒」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">非常勇敢的媽媽 加油。我們一起為妳祝福 🙏</div>
+        <div class="msg-meta">
+          <div class="msg-author">滋噗</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-58">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">058</span></div>
+        <div class="msg-title">「祝你早日康復💐」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">很溫暖的podcast 希望作者能順利恢復</div>
+        <div class="msg-meta">
+          <div class="msg-author">半杯咖啡半杯茶</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-59">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">059</span></div>
+        <div class="msg-title">「加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">非常感人 讓我在遇到人生困難時有勇氣面對</div>
+        <div class="msg-meta">
+          <div class="msg-author">lolFeral</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-60">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">060</span></div>
+        <div class="msg-title">「超棒的節目」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">祝你早日康復，我還要繼續聽你的續集喔！</div>
+        <div class="msg-meta">
+          <div class="msg-author">身兼數職的鏟屎官</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-61">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">061</span></div>
+        
+        <div class="msg-body">加油！妳一定會越來越好，真心祝福妳！</div>
+        <div class="msg-meta">
+          <div class="msg-author">泡泡小不點</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-62">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">062</span></div>
+        
+        <div class="msg-body">感謝您的講述及分享<br>很觸動也很受用</div>
+        <div class="msg-meta">
+          <div class="msg-author">Emily</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-63">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">063</span></div>
+        <div class="msg-title">「謝謝尼」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">自己也是生病的人 從這裡收到了支持</div>
+        <div class="msg-meta">
+          <div class="msg-author">半瓶水響叮噹</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-64">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">064</span></div>
+        
+        <div class="msg-body">書：叩問生死：探索人生目的 可以看</div>
+        <div class="msg-meta">
+          <div class="msg-author">Ling</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">為什麼靈魂要選擇痛</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-65">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">065</span></div>
+        <div class="msg-title">「加油加油💪」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">加油加油💪感謝有妳的分享！！❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">Nmjui</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-66">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">066</span></div>
+        <div class="msg-title">「謝謝妳」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝你願意錄製節目陪伴大家的生活</div>
+        <div class="msg-meta">
+          <div class="msg-author">Kikumama</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-67">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">067</span></div>
+        
+        <div class="msg-body">謝謝分享心路歷程，期待更新！🥹🙏</div>
+        <div class="msg-meta">
+          <div class="msg-author">DShana</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·03</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-68">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">068</span></div>
+        <div class="msg-title">「我是蟑螂」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">蟑螂來簽到了五星好評的寶藏頻道</div>
+        <div class="msg-meta">
+          <div class="msg-author">yeaaaaaaaaahs</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-69">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">069</span></div>
+        <div class="msg-title">「很有力量的podcast!!!」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">很有力量的podcast!!!</div>
+        <div class="msg-meta">
+          <div class="msg-author">yiii021</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-70">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">070</span></div>
+        
+        <div class="msg-body">謝謝妳的分享，祝妳早日康復！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Sun</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-71">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">071</span></div>
+        
+        <div class="msg-body">媽媽 <br>願<br>神親自安慰醫治妳</div>
+        <div class="msg-meta">
+          <div class="msg-author">彤</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-72">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">072</span></div>
+        <div class="msg-title">「聽完充滿勇氣」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">加油你很棒❤️期待下一集❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">口天口口</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-73">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">073</span></div>
+        
+        <div class="msg-body">謝謝妳的分享，很期待下一集</div>
+        <div class="msg-meta">
+          <div class="msg-author">亮</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">25·06·10</span><span class="msg-sep">·</span><span class="msg-ep">我是誰？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-74">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">074</span></div>
+        <div class="msg-title">「暖心」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">看見生命的可貴謝謝你的分享</div>
+        <div class="msg-meta">
+          <div class="msg-author">Titianut</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-75">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">075</span></div>
+        
+        <div class="msg-body">一定一定加油 你是最棒的</div>
+        <div class="msg-meta">
+          <div class="msg-author">Jun </div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-76">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">076</span></div>
+        <div class="msg-title">「一起加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝你的勇敢和給予的力量</div>
+        <div class="msg-meta">
+          <div class="msg-author">嚕卡</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-77">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">077</span></div>
+        
+        <div class="msg-body">ㄧ邊聽妳講話，一邊流淚🥲</div>
+        <div class="msg-meta">
+          <div class="msg-author">快樂多少錢</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-78">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">078</span></div>
+        <div class="msg-title">「💪💪💪」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">早日康復💐靈魂同行者！</div>
+        <div class="msg-meta">
+          <div class="msg-author">39483883</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-79">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">079</span></div>
+        <div class="msg-title">「好聽」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">用心做的podcast</div>
+        <div class="msg-meta">
+          <div class="msg-author">Rogerghffjd</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-80">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">080</span></div>
+        
+        <div class="msg-body">加油！希望越來越好！</div>
+        <div class="msg-meta">
+          <div class="msg-author">J</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-81">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">081</span></div>
+        <div class="msg-title">「很堅強的心理帶著溫柔的聲音」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝分享，祝福您❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">芷平</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-82">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">082</span></div>
+        <div class="msg-title">「請加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">妳很棒 聲音很溫暖！</div>
+        <div class="msg-meta">
+          <div class="msg-author">新聞工作者</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-83">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">083</span></div>
+        
+        <div class="msg-body">我們都會越來越好的！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Katyli</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-84">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">084</span></div>
+        
+        <div class="msg-body">你好勇敢 加油！！🥹</div>
+        <div class="msg-meta">
+          <div class="msg-author">Nata</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-85">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">085</span></div>
+        
+        <div class="msg-body">你真的好棒！加油！</div>
+        <div class="msg-meta">
+          <div class="msg-author">鴨子</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-86">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">086</span></div>
+        
+        <div class="msg-body">辛苦了<br>神会保佑你</div>
+        <div class="msg-meta">
+          <div class="msg-author">Kai</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-87">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">087</span></div>
+        <div class="msg-title">「加油加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">擁癌媽媽💪🏻妳很棒</div>
+        <div class="msg-meta">
+          <div class="msg-author">Niouniou326</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-88">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">088</span></div>
+        
+        <div class="msg-body">凌晨3點陪我加班💛</div>
+        <div class="msg-meta">
+          <div class="msg-author">anios</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-89">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">089</span></div>
+        
+        <div class="msg-body">很多人等妳回來喔～</div>
+        <div class="msg-meta">
+          <div class="msg-author">Wednesday Liu</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">S2E8_滿滿的感恩</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-90">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">090</span></div>
+        
+        <div class="msg-body">謝謝你，我會感恩的</div>
+        <div class="msg-meta">
+          <div class="msg-author">Natasha</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">S2E8_滿滿的感恩</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-91">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">091</span></div>
+        
+        <div class="msg-body">加油！給你勇氣！</div>
+        <div class="msg-meta">
+          <div class="msg-author">阿竣</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-92">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">092</span></div>
+        
+        <div class="msg-body">加油 享受當下！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Life</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-firstory"/></svg>Firstory</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-93">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">093</span></div>
+        
+        <div class="msg-body">妳很棒🫂，加油～</div>
+        <div class="msg-meta">
+          <div class="msg-author">YJ</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·03</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-94">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">094</span></div>
+        
+        <div class="msg-body">謝謝你的分享❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">Minako Tseng</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-95">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">095</span></div>
+        <div class="msg-title">「溫暖的陪伴」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">感謝溫柔的陪伴</div>
+        <div class="msg-meta">
+          <div class="msg-author">Chanel 香奈</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-96">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">096</span></div>
+        <div class="msg-title">「一直在聽」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">期待更新！！！</div>
+        <div class="msg-meta">
+          <div class="msg-author">Maggie／H</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-97">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">097</span></div>
+        <div class="msg-title">「加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝你的分享～</div>
+        <div class="msg-meta">
+          <div class="msg-author">Yan6363</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-98">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">098</span></div>
+        <div class="msg-title">「優質頻道」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">很好聽耶 喜歡</div>
+        <div class="msg-meta">
+          <div class="msg-author">QweruIjfbskqijabzbz</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-99">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">099</span></div>
+        
+        <div class="msg-body">謝謝妳的勇敢。</div>
+        <div class="msg-meta">
+          <div class="msg-author">Yea168</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-100">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">100</span></div>
+        <div class="msg-title">「多謝分享」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">謝謝你的分享</div>
+        <div class="msg-meta">
+          <div class="msg-author">Bk sn</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-101">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">101</span></div>
+        <div class="msg-title">「🩷」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">心暖暖的 🩷</div>
+        <div class="msg-meta">
+          <div class="msg-author">djsgaubskxhzkb</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-102">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">102</span></div>
+        
+        <div class="msg-body">心很強大❤️</div>
+        <div class="msg-meta">
+          <div class="msg-author">Lin Chia Chun</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-103">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">103</span></div>
+        
+        <div class="msg-body">祝福平安順心</div>
+        <div class="msg-meta">
+          <div class="msg-author">mi85045</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">S2E7_病痛讓我們學習放下</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-104">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">104</span></div>
+        
+        <div class="msg-body">🩷🩷🩷🫂🫂🫂</div>
+        <div class="msg-meta">
+          <div class="msg-author">Tai Li Hong</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">S2E7_病痛讓我們學習放下</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-105">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">105</span></div>
+        <div class="msg-title">「加油加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">一起聽～～</div>
+        <div class="msg-meta">
+          <div class="msg-author">cloudypppp3</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-106">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">106</span></div>
+        <div class="msg-title">「加油」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">陌生人經過</div>
+        <div class="msg-meta">
+          <div class="msg-author">Johnny runninng</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-107">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">107</span></div>
+        
+        <div class="msg-body">辛苦你了🥺</div>
+        <div class="msg-meta">
+          <div class="msg-author">E</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-108">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">108</span></div>
+        <div class="msg-title">「很用心的頻道」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">加油👍👍</div>
+        <div class="msg-meta">
+          <div class="msg-author">Alanyulemon0615</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-109">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">109</span></div>
+        <div class="msg-title">「聲音和內容都很溫暖」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">期待更新</div>
+        <div class="msg-meta">
+          <div class="msg-author">Bubble Shadow C.</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-110">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">110</span></div>
+        <div class="msg-title">「🍀🍀🍀」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">加油喔👏</div>
+        <div class="msg-meta">
+          <div class="msg-author">肥妮朱</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·06·30</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-111">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">111</span></div>
+        
+        <div class="msg-body">加油加油</div>
+        <div class="msg-meta">
+          <div class="msg-author">迷途小書僮</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-112">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">112</span></div>
+        
+        <div class="msg-body">你好棒👍</div>
+        <div class="msg-meta">
+          <div class="msg-author">Susie Chao</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-113">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">113</span></div>
+        <div class="msg-title">「五星五星」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">加油！</div>
+        <div class="msg-meta">
+          <div class="msg-author">李mydia</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-114">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">114</span></div>
+        
+        <div class="msg-body">❤️～</div>
+        <div class="msg-meta">
+          <div class="msg-author">陳厚梨</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-115">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">115</span></div>
+        
+        <div class="msg-body">加油</div>
+        <div class="msg-meta">
+          <div class="msg-author">曾怡瑄</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-116">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">116</span></div>
+        <div class="msg-title">「第一次留言」<span class="msg-stars">★★★★★</span></div>
+        <div class="msg-body">讚</div>
+        <div class="msg-meta">
+          <div class="msg-author">寶箱開啟太慢</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-apple"/></svg>Apple Podcasts</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="snap-card msg" id="msg-117">
+      <div class="msg-inner">
+        <div class="msg-seq"><span class="n">117</span></div>
+        
+        <div class="msg-body">🫂</div>
+        <div class="msg-meta">
+          <div class="msg-author">Zoe Huang</div>
+          <div class="msg-origin">
+            <span class="msg-platform"><svg class="pi"><use href="#icon-spotify"/></svg>Spotify</span>
+            <span class="msg-sep">·</span><span class="msg-date">26·07·01</span><span class="msg-sep">·</span><span class="msg-ep">身體是很渺小還是很強大？</span>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+
+  <!-- End of reading -->
+  <section class="snap-card end-card">
+    <div>
+      <span class="n">117</span>
+      <p>妳剛剛讀完了所有留言。<br>下方是節目本身——32 集，Dai Ying 一路走來留下的話。</p>
+      <a href="#episodes">繼續 · 依集數翻閱 →</a>
+    </div>
+  </section>
+
+  <!-- EPISODES -->
+  <section class="section-plain" id="episodes">
+    <div class="section-inner">
+      <div class="section-roman">II</div>
+      <div class="section-heading">
+        <span class="h">依集數編排</span>
+        <span class="sub">32 集 · 依上架時間</span>
+      </div>
+      
+    <div class="season-header">
+      <div class="season-mark">卷一</div>
+      <div class="season-name">靈魂之聲</div>
+      <div class="season-desc">疾病之前的靈魂功課，關於覺醒、身分、寧靜。</div>
+    </div>
+    
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1·01</span>
+            <span class="ep-title">我是誰？</span>
+            <span class="ep-meta">2025·06·04</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>「我是誰」是開啟內在探索旅程的核心提問，透過剝離名字、性格、社會角色與他人評價，人能從外在的波動（Function）回歸到內在的根基（Foundation）。人生如同海浪與大海的關係，情緒與角色的起伏僅是短暫的形式，而本質則是那片包容一切、穩定且平靜的大海。透過靜坐與哲學思考，個體能從「誰的誰」或特定社會定義中解脫，明白生命的目的並非向外證明自己，而是向內記得真實的自我。這段航行雖然孤獨且需面對內心恐懼，卻是通往靈魂歸處、找回生命穩定力量的必經之路。</p>
+              <div class="ep-timing">時長 6 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>真正的自我並非由姓名、性格、興趣或家庭背景等外在標籤所構成，即便剝離所有社會定義與角色，內在依然存在一個穩定且不隨之消逝的核心。</li>
+<li>人生存在著「功能（Function）」與「根本（Foundation）」的區別：工作、角色與情緒僅是外在波動的形式，而內在的平靜才是支撐生命的本質。</li>
+<li>以大海與海浪的關係隱喻自我認知，個體不應執著於某一段情緒或角色的起伏，而應體認到自己是那片能包容一切、終將回歸寧靜的大海。</li>
+<li>靜坐是剝除社會面紗與自我定義的有效路徑，能讓人從混亂的評價中抽離，在無聲無形的狀態中尋得更深層的心理穩定感。</li>
+<li>迷惘、混亂或想哭的情緒反應，往往是靈魂發出的提醒訊號，顯示個體正渴望從繁瑣的外在世界回歸內在的歸屬。</li>
+<li>探索自我的旅程並非浪漫的坦途，而是一段必須獨自穿越內心恐懼與混沌海洋的孤獨航行。</li>
+<li>生命的核心目的不在於向外界證明自己的價值，而在於重新「記得」並找回那個最原始、未經修飾的真實自我。</li></ul></div>
+            <div class="ep-block"><h4>聽眾留言 · 1 則</h4>
+                <div class="ep-comment">
+                  <p>謝謝妳的分享，很期待下一集</p>
+                  <div class="ep-comment-who">亮 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-firstory"/></svg> Firstory</div>
+                </div></div>
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1·02</span>
+            <span class="ep-title">誰來定義我？</span>
+            <span class="ep-meta">2025·06·11</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>許多人的一生都在努力活成社會與他人期待的樣子，將自我價值建立在「懂事」、「堅強」與「不麻煩別人」等標籤之上，卻在追求認同的過程中逐漸迷失真實的自我。透過分享自身敏銳察覺他人情緒、進而過度配合他人的經驗，揭示了當生命重心完全依附於外在角色時，內心產生的空虛與恐懼。重拾自我價值的關鍵在於往內探索與靜心，有意識地剝離那些不再適合的社會標籤與束縛，並允許自己回到靈魂本來的樣子。唯有停止為了被喜歡而偽裝，並接納自己即便不符合他人期待也依然值得被愛，才能從疲憊與窒息感中解脫，重新找回內在原有的光芒與自由。</p>
+              <div class="ep-timing">時長 5 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>社會賦予的角色與責任（如為人子女、配偶或父母）雖具溫情，卻也常在無形中成為限制個體發展真實自我的框架。</li>
+<li>長期內化外界對自身「堅強」或「隱忍」的評價，會使人不知不覺地活成他人定義的樣貌，而非出於本心的選擇。</li>
+<li>將自我價值建立在「不麻煩別人」或「被大眾喜愛」之上，往往是源於對失敗的恐懼與渴望被肯定的慣性，而非靈魂真正的聲音。</li>
+<li>過度依賴察言觀色與配合他人來維持人際關係，會導致個體存在感與他人的連結深度綁定，一旦關係結束，自我便會陷入空虛與消失的恐懼。</li>
+<li>內在的靈魂之光並非源於卓越的表現或符合社會期待，而是來自於個體願意回歸內心、放下外在標籤後的自然顯現。</li>
+<li>感到疲憊與窒息並非心理脆弱的表現，而是長期忽略自我需求、未曾為自己而活所發出的警訊。</li>
+<li>透過有意識地撕掉「要聽話」或「不能讓人失望」等外在標籤，個體才能重新獲得為自己命名的權利，並允許靈魂回到本來的樣子。</li>
+<li>即使選擇不符合任何人的期待，個體依然擁有值得被愛的天賦權利，這種價值不隨外在評價而改變。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1·03</span>
+            <span class="ep-title">我看見的，不只是孩子</span>
+            <span class="ep-meta">2025·06·18</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>教養的本質是一場透過孩子重新看見自我的修煉，而非單向的管教。國高中階段的「叛逆期」應被視為「自我探索期」，孩子正忙於在課業、人際與情感中建立界線，父母應學會從主導者轉變為陪伴者，將生命的駕駛座交還給孩子。面對孩子因追求獨立而產生的疏離感，父母需理解這源於孩子對家庭安全感的深層信任，進而修習「看破而不說破」的智慧。透過放下控制欲與緊抓不放的焦慮，父母能以更寬鬆的心念包容孩子的尖銳與沈默，在心理上維持溫暖的擁抱而非束縛，最終在陪伴孩子成長的過程中，找回內在的安定力量與對愛的信心。</p>
+              <div class="ep-timing">時長 5 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>教養的本質是一場透過孩子看見自己的修行，父母在陪伴過程中學會察覺情緒並放下控制，而非單向的教育。</li>
+<li>國高中階段的叛逆行為應被視為「自我探索期」，孩子正忙於在課業、人際與情感關係中建立界線與抗壓能力。</li>
+<li>孩子不再向父母報備行蹤並非關係疏遠，而是基於「知道你不會離開」的深層信任，才敢放手向外探索未知世界。</li>
+<li>父母應採取「看破不說破」的寬鬆心態，以強壯的心理素質包容孩子的尖銳與沈默，為其成長留出必要的生命空間。</li>
+<li>心念的寬鬆程度直接決定親子間的距離，當父母願意鬆開緊抓的手，孩子反而會因為感受到尊重而主動靠近。</li>
+<li>陪伴的最高境界是「在心裡面抱著他」而非實體上的黏著，將愛轉化為一種相信孩子終會回來的神聖力量。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1·04</span>
+            <span class="ep-title">學會好好痛，才懂怎麼好好愛</span>
+            <span class="ep-meta">2025·06·25</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>從過度社會化到尋回真實自我的心路歷程，揭示了「討好型人格」背後的恐懼與自我疏離。講者分享曾為了獲得認同而精於察言觀色，雖在學習靜坐後看似獲得重生，卻在面對他人虛偽行為時產生強烈厭惡，進而察覺這份排斥源於對過去那個「委曲求全的自己」的輕視與封閉。透過與好友的對話及靜坐中的自我對話，講者意識到過去的討好其實是為了保護自己免於傷害的生存機制，並非錯誤。最終，藉由向那個疲憊、狼狽的過去致謝並給予擁抱，實現了內在自我的合一，強調愛自己的核心在於接納所有狀態的自己，不再為了符合他人期待而抹滅真實的模樣。</p>
+              <div class="ep-timing">時長 5 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>對他人虛假行為產生的強烈厭惡與排斥，往往源於內心深處對曾經那個「為了討好而委曲求全」的自己的投射與否定。</li>
+<li>真正的自我成長並非單純地拋棄過去的負面特質，而是學會接納並擁抱那個因恐懼被丟下而努力扮演好人的狼狽自我。</li>
+<li>討好行為並非天性，而是一種為了換取安全感與被愛、不惜撕裂自我以融入群體的生存防禦機制。</li>
+<li>透過靜坐與傾聽當下的聲音，能讓長期處於「迎合狀態」的靈魂回歸本處，體驗到真實不造作所帶來的輕鬆與自在。</li>
+<li>愛自己的第一步是與過去那個辛苦撐住一切的自己達成和解，將藏起來的碎片與現在的自我合而為一。</li>
+<li>成長過程中經歷的孤單與疼痛從不白費，靈魂會記住每一段為了靠近真實自我而走過的艱難路徑。</li>
+<li>許多人之所以活得疲累，並非因為刻意假裝，而是尚未學會如何在不委屈自己的前提下獲得愛與歸屬感。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1·05</span>
+            <span class="ep-title">我還不夠真實，但我願意開始</span>
+            <span class="ep-meta">2025·07·02</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>真實並非追求完美的結果，而是一段持續校準內在聲音與外在行動的「對齊」過程。透過追求節目內容與真實生活的一致性，人能從中獲得靈魂的輕盈與清明，避免在事業中為了成交而盲目套用模板，或在家庭裡將負面情緒無端投射給親人。這份練習強調在不完美中依然願意誠實面對自己，並落實於三項具體生活實踐：保持禮貌但不刻意討好、接納脆弱而不自我責備、以及允許節奏慢下來而不恐懼落後。當內在不再因迎合他人而分裂，產生的安定感能讓人更溫柔地看見自己與世界。真實的價值在於每一次選擇回歸自心的勇氣，即便過程笨拙或孤單，只要願意出發，當下的狀態便已足夠。</p>
+              <div class="ep-timing">時長 6 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>真實並非一個最終達成的完美結果，而是每一次在猶豫與保留中，仍選擇回到內在誠實狀態的動態校準過程。</li>
+<li>創作與生活的一致性是達成心靈輕盈的關鍵，當內在聲音與外在行動不再分裂，人能感受到一種擺脫假裝的安定與舒服。</li>
+<li>追求真實的路徑往往伴隨著孤單與缺乏觀眾的挑戰，但這份孤獨是通往自我靠近、建立內在安全感的必經之路。</li>
+<li>親密關係中的情緒投射可轉化為一種覺察的召喚，透過反思言行是否符合理想價值，能促使個體在家庭生活中實踐言行合一。</li>
+<li>靈魂的覺醒始於「願意開始」的瞬間，而非等到自身變得圓滿或強大，接受現狀的勇氣本身就具備被愛的價值。</li>
+<li>實踐「不討好但有禮」的處世原則，能讓人不再為了他人的舒適而否定自我，進而產生更溫柔看待世界的力量。</li>
+<li>允許自己慢下來並接納落後的恐懼，能建立起一種不需劇烈成長也能擁有的穩定感，讓生命頻率趨向清明。</li>
+<li>在商業與事業決策中屏棄既定模板與成交套路，轉而檢視每一句話是否與心意對齊，是建立真實事業的靈性練習。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1·06</span>
+            <span class="ep-title">我開始活成宇宙要我成為的樣子</span>
+            <span class="ep-meta">2025·07·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>活出宇宙所期許的模樣並非追求社會定義的成功或理想標準，而是透過停止討好他人與放下生存角色的包袱，找回內在最真實、自然的狀態。講者分享其從外語老師到經營播客的轉折，揭示即便在多重身分如母親、妻子與創業者中感到自我模糊，仍能藉由放慢節奏與坦然對話，重新尋回被壓抑的聲音。透過對孩子未來自由生活的期許，進一步體悟到唯有父母先實踐自我自由，才能成為引領後代的榜樣。這場自我探索的旅程強調「願意」即是開始，只要選擇轉身面對真實的自己，便已踏上回歸心靈原點的道路。</p>
+              <div class="ep-timing">時長 6 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>活成宇宙要求的樣子並非追求特定標準或理想模樣，而是透過停止討好他人與迎合世界期待，讓真實、自然的自我狀態重新浮現。</li>
+<li>內在狀態的穩定度直接影響對外表達的能量，若內心仍處於摸索與整理的階段，即便試圖分享成長，聲音與能量也會呈現出疏離與不協調感。</li>
+<li>真正的力量源於坦然面對自我，而非精湛的溝通技巧或模仿成功者的行為模式，放下目的性的對話反而能建立更穩定的節奏。</li>
+<li>社會角色的過度用力扮演會導致自我認知的模糊，如同長期帶著妝容而遺忘原本的長相，唯有慢下來才能聽見被壓抑的內在需求。</li>
+<li>父母若想帶領孩子獲得真正的自由，必須先以身作則活出不委屈、不扭曲頻率的人生，因為自身的實踐才是最有力的教育。</li>
+<li>追尋天賦與夢想的道路往往是彎曲的，即便中途因現實因素轉向，只要核心心願不變，最終仍會以不同的形式回歸到命定的軌道上。</li>
+<li>開始行動的關鍵不在於準備周全或時機早晚，而在於內心產生「願意」的念頭，那一刻便是與世界產生回應並踏上歸途的起點。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+    <div class="season-header">
+      <div class="season-mark">卷二</div>
+      <div class="season-name">抗癌歷程</div>
+      <div class="season-desc">2025 年 12 月確診大腸癌第四期後，關於化療、疼痛、放下與擁抱。</div>
+    </div>
+    
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E1</span>
+            <span class="ep-title">S2E1_沒錯 我得了癌症</span>
+            <span class="ep-meta">2025·12·23</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>罹患大腸癌第四期的主持人，分享從誤診到確診的艱辛歷程，並重新定義面對疾病的態度。起初因鼠蹊部腫脹多次就醫，最終確診癌細胞已轉移至淋巴。面對化療的未知與恐懼，兩歲半的兒子成為她最強大的求生意志，支撐她調整生活作息並勇敢接受治療。她將節目更名為「擁癌媽媽」，主張將癌症視為身體的一部分予以接納與關懷，而非單純的對立抗爭。透過記錄這段心路歷程，她展現了母愛的韌性，並期望能陪伴同樣面對癌症的聽眾，在脆弱中尋找力量，傳遞和平共處的生命觀。</p>
+              <div class="ep-timing">時長 26 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>將「抗癌」重新定義為「擁癌」，能將患者的心態從對抗與衝突轉向接納與和解，視癌細胞為身體的一部分，從而以更溫和的方式進行自我療癒。</li>
+<li>幼小子女的存在是極強的心理支撐，能將個人的求生意志從單純的自我生存提升至責任感，使患者願意克服對治療痛苦的恐懼，並主動捨棄長期的不良生活習慣。</li>
+<li>鼠蹊部等部位的異常腫脹，即便外觀看似微小的痘子或發炎，若持續存在且範圍擴大，應視為潛在的警訊，不應因輕忽而錯失早期診斷的黃金時間。</li>
+<li>在面對不明病灶時，主動尋求跨科別（如一般外科、婦產科、大腸直腸科）的同步檢查，能有效縮短診斷流程，避免單一科別診斷造成的延誤。</li>
+<li>醫療檢查過程（如正子攝影）中的孤獨感與對環境的觀察，往往是患者從逃避心態轉向正式接受病情、準備面對治療的關鍵心理轉折點。</li>
+<li>當面臨重大疾病威脅時，個人對於外貌、口腹之慾等過往極度重視的價值觀會產生劇烈動搖，生存目標的優先級會迅速重組，使原本難以戒除的習慣變得容易割捨。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E2</span>
+            <span class="ep-title">S2E2_第一次化療</span>
+            <span class="ep-meta">2026·01·03</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>大腸癌患者永愛媽媽分享化療的心路歷程，強調治療過程中的身體挑戰與應對策略。化療常見副作用包括極度疲倦、噁心感、黏膜受損及對冷水的高度敏感，這些生理不適往往會削弱意志力。透過中西醫合併治療，如施打營養針補充體力、服用中藥緩解燥熱與噁心，以及維持規律運動，能顯著改善生活品質。面對化療帶來的反覆折磨，保持少量多餐的飲食習慣與家人的支持是支撐患者走下去的關鍵動力。這段經歷不僅展現了癌症治療的艱辛，也鼓勵病友透過多元輔助方式減緩副作用，並提醒家屬理解患者在病痛中的無能為力，共同以信心面對治療挑戰。</p>
+              <div class="ep-timing">時長 26 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>整合中醫輔助、營養點滴與西醫化療的「中西醫合治」模式，能顯著緩解化療帶來的副作用並提升身體穩定度。</li>
+<li>針對化療引發的噁心感，採取「少量多餐」以避免空腹，是抑制反胃感最直接且有效的實務策略。</li>
+<li>化療期間的身體極度疲憊與不適會直接削弱意志力，承認並接納這種「無法支配身體」的脆弱狀態，是心理調適的必要過程。</li>
+<li>針對大腸癌患者，進行具備一定強度的運動（如爬山）不僅能促進藥物代謝，更有助於強化腹部肌肉，對緩解化療後的身體不適有顯著助益。</li>
+<li>化療副作用通常存在明確的時間規律，術後的三至四天往往是身體最為痛苦的「大魔王」時期，預先掌握此節奏有助於心理建設。</li>
+<li>化療藥物會引發特殊的感覺神經敏感，例如接觸水時產生的冰凍刺痛感，以及口腔黏膜與眼窩的緊繃感，這些生理反應需透過針對性的護理（如蘆薈汁漱口）來緩解。</li>
+<li>安裝人工血管後出現的胸悶或異物感，雖多屬術後正常現象，但因其症狀與心肌梗塞相似，透過急診檢查確認位置與排除心臟問題，是確保治療安全的重要步驟。</li>
+<li>癌症治療過程中的家庭支持系統至關重要，家屬的包容與陪伴能成為患者撐過治療地獄期的核心動力。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E3</span>
+            <span class="ep-title">S2E3_如何在病痛中提起正念</span>
+            <span class="ep-meta">2026·02·15</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>面對癌症治療的生理痛苦與心理脆弱，透過靜坐、持咒與拜懺能有效轉移注意力，並在身心之間建立平衡。靜坐時，先以意念掃描全身肌肉放鬆，再配合深層腹式呼吸，將心念安住在當下，減輕對不適感的執著。持咒與拜懺則作為穩定心緒的工具，協助病患在化療副作用中尋求平靜。最核心的動力來自於對未來的希望，將癌症視為需要擁抱的對象而非對立的敵人，並透過對家人的愛與責任感，將負面情緒轉化為積極活下去的意志，從而維持心靈的穩定與療癒。</p>
+              <div class="ep-timing">時長 16 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>將癌症視為需要「擁抱」與「療癒」的對象，而非對立的「抗爭」目標，能有效降低心理上的對抗感與負面情緒。</li>
+<li>在化療副作用強烈時，透過意念掃描全身肌肉並配合深層腹式呼吸，能將注意力從生理痛楚轉移至呼吸節奏，進而達到身心平衡。</li>
+<li>透過持咒、撥動念珠或拜懺等重複性的儀式行為，能為混亂與痛苦的心境提供一個穩定的依附點，幫助患者在極度不適中維持平靜。</li>
+<li>將癌細胞視為身體的一部分，並透過迴向功德的方式給予關懷，能將厭惡與恐懼轉化為自我修復的慈悲心，進而緩解心理壓力。</li>
+<li>尋找一個具體且具情感連結的「希望來源」（如陪伴孩子成長），是支撐患者在病痛中維持正念與生存意志的核心動力。</li>
+<li>建立「必須活下去」的單一選項思維，能有效阻斷絕望感的蔓延，並在治療過程中提供強大的心理支撐。</li>
+<li>善用清晨等生理不適感較明顯的時段進行靜坐或拜懺，能透過專注於當下的儀式，將一整天的心理狀態調整至平穩。</li></ul></div>
+            <div class="ep-block"><h4>聽眾留言 · 1 則</h4>
+                <div class="ep-comment">
+                  <p>妳好勇敢，在病痛中，都不失希望，靜坐、拜懺、念佛，這些一定都有很大的幫助，真想給妳一個大擁抱!</p>
+                  <div class="ep-comment-who">亮 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-firstory"/></svg> Firstory</div>
+                </div></div>
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E4</span>
+            <span class="ep-title">S2E4_面對恐懼才能升起信心</span>
+            <span class="ep-meta">2026·02·18</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>癌症治療的副作用不僅挑戰體能，更常引發深層心理恐懼。化療與標靶藥物導致的噁心、口腔潰瘍及皮疹，常使患者在脆弱時聯想到親人抗癌失敗的陰影。面對這些負面情緒，關鍵在於誠實面對內心恐懼，而非強行壓抑。透過覺察這份隱藏的陰暗面，將其視為療程的一部分，能有效將信心拉回高點。唯有將光明照進內心深處的恐懼，才能在抗癌路上建立內在力量，並在與病痛共處的同時，以堅定信念陪伴他人。</p>
+              <div class="ep-timing">時長 18 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>真正的信心並非單純的樂觀，而是源於對內心深處隱性恐懼的覺察與直面，唯有看見恐懼，才能將其轉化為療癒的力量。</li>
+<li>當身體處於極度虛弱狀態時，心理防禦機制會隨之減弱，潛意識中與過往親人病痛經歷的連結便會浮現，成為影響治療信心與心智韌性的關鍵障礙。</li>
+<li>承認並看見恐懼本身就是解決問題的開始，透過將內心的陰暗面暴露在光明之下，能有效降低其對心理的負面影響，進而建立穩固的信心。</li>
+<li>治療過程中的信心建立，必須有意識地區隔自身與過往親人抗癌經歷的差異，理解不同時代的醫療技術進步與個體體質的獨特性，避免將他人的痛苦經驗投射至自己的療程中。</li>
+<li>身體的劇烈副作用會直接削弱心智韌性，因此在抗癌過程中，管理心理狀態與處理生理痛楚同樣重要，兩者互為因果，需同步調適。</li>
+<li>在極度不適的狀態下堅持發聲與分享，不僅是為了陪伴他人，更是透過記錄與表達來梳理內在情緒，達成自我療癒與和解的過程。</li></ul></div>
+            <div class="ep-block"><h4>聽眾留言 · 1 則</h4>
+                <div class="ep-comment">
+                  <p>好有共感~我也記得用鼻胃管餵爸爸營養品的日子，可惜我的父親最後沒能走出醫院~<br>身為媽媽又罹癌的我們，為自己也為孩子加油!</p>
+                  <div class="ep-comment-who">亮 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-firstory"/></svg> Firstory</div>
+                </div></div>
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E5</span>
+            <span class="ep-title">S2E5_進入化療黑暗期？！</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>化療的第三、四次療程常伴隨嘴破、噁心、極度疲倦、甲溝炎及嚴重腰痛等副作用，這些生理折磨往往引發深層的心理恐懼與絕望感。面對抗癌過程中的黑暗期，關鍵在於建立「相信」與「堅持」的信念，將化療視為一場必須貫徹到底的戰役，並在專業醫師評估下，適度結合自然療法或輔助治療以緩解不適。此外，透過與病友及過來人的經驗交流，能有效打破孤獨感，看見治療後的曙光。這段歷程不僅是與病痛的搏鬥，更是一場心靈的修煉，透過親友的陪伴與對治療計畫的堅定執行，能為身心注入力量，在艱難中持續前行，邁向康復之路。</p>
+              <div class="ep-timing">時長 28 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>癌症治療的心理壓力往往源於對痛苦無止盡的恐懼，一旦確立「副作用終將隨療程結束而消退」的認知，便能將當下的痛苦轉化為邁向康復的必經過程，而非無望的深淵。</li>
+<li>選擇治療方式後，必須建立「相信、堅持、貫徹」的信念系統，將治療視為一場需要執行到底的任務，而非單純的被動承受，這種心態是維持治療持續性的核心。</li>
+<li>第三至第四次化療通常是副作用的「最大值」階段，此時身體與心理的雙重崩潰是藥物累積效應的必然過程，而非治療無效的訊號。</li>
+<li>醫療決策應採取「正規治療為主、輔助療法為輔」的整合模式，並確保所有輔助手段均經過主治醫師評估，以達成身體與副作用之間的動態平衡，而非盲目排斥或過度依賴單一療法。</li>
+<li>長期化療會使病患對醫療器材或環境產生制約性的心理恐懼，識別並正視這種心理壓力，是維持治療持續性的重要心理建設。</li>
+<li>癌症治療過程中，社交連結不僅是情感慰藉，更是對抗孤獨感與維持心理韌性的關鍵，能有效緩解因長期病痛帶來的自我封閉。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E6</span>
+            <span class="ep-title">S2E6_與疼痛共處</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>癌症治療過程中的副作用不僅帶來生理痛苦，更會喚醒深層的心理恐懼。化療與標靶藥物引發的噁心、口腔潰瘍及臉部膿泡等嚴重不適，常使患者陷入自我懷疑與無助。這些身體上的折磨，容易連結至過往親人抗癌失敗的創傷記憶，形成潛在的心理陰影。唯有正視並接納這些負面情緒，將其視為治療過程的一部分，才能真正克服恐懼，建立穩固的信心。透過分享抗癌心路歷程，不僅是與自我和解的過程，更展現了在極度疼痛中仍堅持陪伴癌友的願心，證明即便身處黑暗，透過坦然面對，也能重新找回內在的力量與光亮。</p>
+              <div class="ep-timing">時長 18 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>承認並直面潛意識中的恐懼，是建立真正心理韌性的關鍵，而非單純依靠樂觀心態來掩蓋陰暗面。</li>
+<li>身體的極度不適會削弱心智防禦，導致隱藏的創傷記憶浮現，進而直接影響對治療過程的信心與意志。</li>
+<li>對特定營養補充品或治療手段的非理性排斥，往往源於過往照顧親人時留下的創傷連結，而非產品或療程本身的客觀問題。</li>
+<li>透過區分自身處境與過往親人的抗癌經驗，能有效降低對治療結果的負面預期，從而扭轉心理上的恐懼種子。</li>
+<li>將內心的恐懼與陰暗面「看見」並予以接納，能將其轉化為治療過程中的心理驅動力，而非成為阻礙康復的隱形障礙。</li>
+<li>在極度痛苦的療程中，明確的責任感與情感連結能成為支撐意志力的核心錨點，幫助患者在身體崩潰邊緣維持行動力。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·07</span>
+            <span class="ep-title">我不是來發光的，我是來讓你想起你自己也會亮</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>面對「努力卻看不見收穫」的困境，這並非代表個人能力不足或出錯，而是靈魂藍圖中的必經過程，旨在引導人們檢視努力的方向是否符合真實節奏。許多人因迎合他人期待或陷入盲目比較，導致能量外洩而感到挫敗；事實上，收穫如同土裡的種子需要時間發芽，宇宙正處於能量累積的等待期。透過坦然面對失望、停止自我否定，並在行動中維持對自己的信任，能將這段磨練心性的時期轉化為內在茁壯的養分。當心境與宇宙對齊，那些看似消失的努力終將在看不見的地方開花結果。</p>
+              <div class="ep-timing">時長 7 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>努力卻不見成效往往並非能力不足或環節出錯，而是個體行為與內在靈魂藍圖的真實節奏尚未達成一致。</li>
+<li>盲目努力若只是為了迎合他人期待，就像在錯誤的方向上划船，投入越多反而離真正的目標越遠。</li>
+<li>暫時的停滯期其實是宇宙在協助個體累積能量，如同種子在土裡發芽前需要看不見的醞釀過程。</li>
+<li>頻繁與他人比較會導致內在能量不斷外洩，進而使原本即將顯現的成果變得更難被感知。</li>
+<li>在行動的同時保持等待並依然相信自己，是磨練心性、穩定心智最關鍵的修行時刻。</li>
+<li>承認失望並坦然面對難過的情緒，是重新連結自我、看見自身努力價值的必要過程。</li>
+<li>靈魂藍圖中的等待期並非失敗，而是收穫在看不見的地方慢慢開花結果的必經階段。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1</span>
+            <span class="ep-title">S1_08(誤刪重發無備份描述)</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>家長在為孩子挑選幼兒園時，本質上是在選擇一種生命價值觀與教育哲學。透過參觀三間風格迥異的學校，可以觀察到教育現場的多元面貌：第一間體制內學校雖有規模，卻因行政人員態度僵化、學童過於安靜而顯得缺乏生命力；第二間體制內學校則展現了教育熱忱，將品格教育與故事集會融入清晰的教學架構中；第三間非體制學校則強調「吐納」哲學，捨棄認知課程，讓孩子在大自然與手作中體驗生活。這段尋覓過程揭示了家長內心的矛盾——渴望孩子能天賦自由地成長，卻又擔心銜接體制小學時面臨競爭壓力。最終，選擇學校並無絕對對錯，關鍵在於家長能否在理想教育理念與現實體制碰撞之間，找到最適合孩子特質與家庭心意的平衡點。</p>
+              <div class="ep-timing">時長 7 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>選擇幼兒園的本質並非單純挑選教育機構，而是家長在為孩子選擇一種特定的生命發展方向與價值觀。</li>
+<li>教育應遵循「吸與呼」的平衡原則，在不斷灌輸認知知識（吸）的同時，必須保留讓孩子體驗生活與感受自然的吐納空間（呼）。</li>
+<li>觀察幼兒園最直觀的指標是孩子的真實狀態，過於安靜、守秩序的氛圍往往暗示了教育環境對天性的壓抑。</li>
+<li>辦學者對待家長的溝通態度與語氣，直接反映了該教育機構對待孩子的潛在方式與尊重程度。</li>
+<li>體制內教育與教育熱忱並不衝突，具備清晰教學目的與品格教育核心的學校，依然能在既有框架中保有教育的靈魂。</li>
+<li>非體制教育的優勢往往也是其挑戰，家長在認同理想教育理念的同時，必須面對孩子未來銜接體制小學時可能產生的適應落差。</li>
+<li>許多家長在選擇教育環境時，常陷入「活在體制內卻希望孩子活在體制外」的矛盾心理，這種掙扎源於對理想教育的渴望與對孩子未來面臨碰撞的恐懼。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·09</span>
+            <span class="ep-title">我還沒發光，但我知道我在走過來</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>面對事業進展緩慢與多重身份切換帶來的焦慮，創作者在經營個人事業與社群媒體將滿一年之際，深刻剖析「努力不一定等於即時成果」的落差感。即便在缺乏聽眾回饋與亮眼頭銜的黑夜中，仍選擇誠實面對內心的渴望與恐懼，將教養孩子的迷惘與婚姻溝通的挑戰，轉化為靠近真實自我的契機。透過對齊靈魂方向的行動，強調「誠實是宇宙回應最快的語言」，主張不取悅、不假裝的真實感即是靈魂最深的力量。這份堅持並非追求快速發光，而是在黑暗中穩健前行，為同樣感到孤單與未被看見的靈魂提供溫暖的共鳴，證明即便尚未發光，每個人依然值得被理解與深愛。</p>
+              <div class="ep-timing">時長 5 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>誠實面對內心的起心動念是與宇宙溝通最快速的語言，也是讓夢想具體化並最終成真的核心動力。</li>
+<li>努力並不必然等同於即時的成果，在看不見光亮的黑暗期中，選擇不放棄自己比追求外在的成功更具生命意義。</li>
+<li>平凡的個體無需依附亮眼的頭銜或卓越的成就，只要能誠實活出自我並對齊靈魂方向，便具備發聲與陪伴他人的資格。</li>
+<li>成長的停滯感往往源於對速度的焦慮，但只要每一步都走得真實且堅定，「慢一點」並不代表退縮或失敗。</li>
+<li>真實的愛應建立在對靈魂本質的深刻理解之上，而非以「為你好」為名義進行包裝的控制。</li>
+<li>孤單與自我懷疑並非前行路上的阻礙，反而是促使個體剝離虛假外殼、靠近最真實自我的契機。</li>
+<li>拒絕取悅、浮誇與假裝的「真實感」，是靈魂深處最強大的力量來源，能讓看似黑暗的道路自發光芒。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·10</span>
+            <span class="ep-title">願意發願,也願意收下福氣</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>許多長期付出與承擔的人在面對好運時，常因「不配得感」而產生恐懼與退縮，將這種靈魂的限制誤認為謙卑。這種心理狀態源於對自我價值的懷疑，擔心擁有的美好會隨時被奪走，導致在頻率上推開了宇宙的饋贈。真正的轉變始於「收福」的選擇，這並非貪婪，而是對命運的承擔，如同佛家所說的「直下承擔」，將幸福與富足視為生命的一部分。透過每日練習感謝並主動收下如孩子擁抱、微小收入或他人鼓勵等福氣，能打破內在限制。當個體從單純的發願者轉變為願意承接好事的人，才能讓福分在生命中真正發揮作用，達成靈魂的豐盛與平衡。</p>
+              <div class="ep-timing">時長 5 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>收服（收下福氣）的障礙往往源於深層的不配得感，這種將拒絕好事誤認為謙卑的心理，本質上是一種靈魂的自我限制。</li>
+<li>許多人在獲得成就或幸福時會產生莫名的不安與恐懼，擔心擁有的太多會導致未來的失去，這反映出內心尚未準備好真正接納好運。</li>
+<li>真正的轉變始於在頻率上允許自己成為「承接者」，若缺乏這種心理准許，即便宇宙送來機會或資源，福氣也會悄悄溜走。</li>
+<li>「直下承擔」不應僅限於為他人付出或承擔責任，更包含勇敢地承接屬於自己的幸福與富足，並讓這份福分在生命中發揮作用。</li>
+<li>透過每日有意識地對微小好事（如家人的擁抱、意外的收入或他人的鼓勵）表達感謝並宣告願意收下，能有效重塑靈魂接收福氣的能力。</li>
+<li>值得擁有福氣並非取決於個人是否變得更完美，而是取決於是否願意放下懷疑與退讓，主動成為那個能承載好事的人。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1</span>
+            <span class="ep-title">S1_11(誤刪補上,未備份描述)</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>生活中的奇蹟往往源於內心「打開」的意願，而非外在環境的劇變。透過選擇一個具備力量象徵的物件，如佛像或水晶，能為心靈提供依靠並轉化空間氛圍，提醒自己守護初衷。奇蹟並非憑空而降，而是當人願意騰出空間、按下行動開關時，生活才得以產生質變。實踐這份轉變可分為三個步驟：尋找能喚起守護感的專屬符號、對自己清晰述說願望，並將物件視為每日行動的觸發器。正如拉開窗簾才能讓陽光灑入，主動開啟心門是讓光線進入縫隙的前提，透過微小的起心動念與持續實踐，便能讓原本就存在的機會與支持在生命中顯現。</p>
+              <div class="ep-timing">時長 5 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>奇蹟並非憑空降臨的禮物，而是當個人願意在心理或空間上「打開」缺口後，生命能量才有機會進入。</li>
+<li>實體的力量物件並非單純的裝飾品，而是作為心靈的定錨與觸發器，能協助個人在混亂中快速進入穩定且準備就緒的狀態。</li>
+<li>完美的準備通常不存在於開始之前，唯有先採取行動，周遭的環境與資源才會在過程中逐漸到位。</li>
+<li>改變現狀的關鍵不在於創造新的光芒，而在於主動拉開遮蔽心靈的窗簾，讓原本就存在的可能性自然透射進來。</li>
+<li>內在起心動念的轉變會引發外在環境的連鎖反應，微小的心理決定往往能帶動現實生活中如人際連結或事業進展的同步成長。</li>
+<li>願望的實現不需要向他人交代，真正的力量源於先對自己誠實且清晰地說出內心的渴望。</li>
+<li>透過「尋找力量符號、對內明確願望、每日對應行動」的三部曲框架，能將抽象的意圖轉化為具體的現實路徑。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·12</span>
+            <span class="ep-title">在窗外風景裡,看見最單純的快樂</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>透過與孩子共遊勝興車站與溪湖糖廠的小火車之旅，重新審視快樂的本質。孩子在旅途中不設目的地，僅專注於眼前的彩燈與田園風光，反映出「當下即風景」的生命哲學。成年人往往將快樂掛鉤於達成目標或外在成就，卻忽略了真正的喜悅應是從內心自然溢出，而非向外求索。藉由觀察孩子對路人與白鷺鷥揮手的純粹，提醒大眾放下對手機與結果的執著，轉而用心感受呼吸與流動的時間。當心的狀態從追逐數字轉向珍惜微笑，便能與宇宙的豐盛產生共振，在平凡的瞬間握住幸福。</p>
+              <div class="ep-timing">時長 4 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>真正的快樂並非源於外在成就的達成，而是內心狀態自然溢出的結果。</li>
+<li>孩童的快樂來自於對當下驚喜的全然投入，而成人往往因過度追逐目的地而忽略了身處之處即是風景。</li>
+<li>吸引豐盛的關鍵在於內心與當下的共振，而非外在數字或物質的累積。</li>
+<li>快樂不具備等待性，它是一種主動選擇看見當下流動風景的能力。</li>
+<li>透過心靈而非科技設備去感受環境，是重新找回靈魂平靜與單純滿足感的必要途徑。</li>
+<li>幸福的軌道並非建立在遠方的目標，而是存在於每一個呼吸與身邊人的笑容之中。</li>
+<li>當人能夠放下對結果的執著並珍惜微小的瞬間，心靈便能從目標導向的束縛中鬆開。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·13</span>
+            <span class="ep-title">給心一個喘息的空間</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>現代人往往過度專注於維持外在專業形象，卻忽略了內在心靈的修復與喘息。透過深呼吸與全身掃描的引導，從頭頂、肩膀、手臂到腳底逐步釋放長期累積的緊繃與壓力，能讓意識重新回歸當下。在不需取悅他人、沒有社會責任的片刻中，單純的呼吸成為接納自我與釋放負擔的管道。這種平靜狀態比短暫的快樂更為真實，能幫助個體找回完整的自我。當心靈騰出空間，不再被忙碌填滿，生命才能擁有餘裕去承接宇宙的禮物，並在呼吸吐納間回歸最真實的本質。</p>
+              <div class="ep-timing">時長 6 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>內在自我的照護與外在形象的打理同樣重要，唯有撥出空間關照內心，才能支撐個體持續應對外界的風雨。</li>
+<li>透過有意識的身體掃描與意念引導，能有效鬆動緊繃的肌肉與神經，進而帶動心靈層面的放鬆與安住。</li>
+<li>呼吸不只是生理機能，更是一種接納自我與釋放壓力的動態過程，讓人能在不疾不徐的節律中找回存在感。</li>
+<li>暫時卸下社會角色、責任與取悅他人的需求，是回歸完整自我、體驗純粹真實狀態的必要條件。</li>
+<li>平靜是一種比快樂更為深沉且真實的情感狀態，它能讓人處於當下並感受到生命的完整性。</li>
+<li>心靈空間的留白是承接外界機遇與宇宙能量的前提，唯有清空內在負擔，生命才具備容納新事物的餘裕。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·14</span>
+            <span class="ep-title">讓時間慢下來</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>夜晚是將時間主權交還給內心的契機，透過放慢腳步與深呼吸，能有效釋放白天的重擔與雜念。藉由將時間想像成一片靜謐流動的湖面，參與者能引導身體放鬆肩頸與手臂，並將原本催促的秒針聲轉化為溫柔的擁抱。核心觀點在於時間並非單純的流逝，而是一種滋養靈魂的回饋與修復過程。當專注力回到呼吸與當下，不再急於追逐目標或趕路，內心便能沉澱出清透的安定感，並在靈魂中種下力量。這段引導強調與自己同在的重要性，讓夜晚成為歇息與自我修復的空間，使人在安定的節奏中獲得前所未有的放鬆。</p>
+              <div class="ep-timing">時長 8 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>夜晚的時間不應被視為生命的流逝，而是一個可以主動進入並從中獲得滋養與歇息的實體空間。</li>
+<li>存在的意義不在於抵達某個目的地，而是在於當下與自己同在，讓時間發揮修復疲勞並在靈魂中種下安定力量的功能。</li>
+<li>將時間的本質從「秒針的催促」重新定義為「靜止湖面的擁抱」，能有效翻轉個體對生活節奏的焦慮感。</li>
+<li>透過有意識的深呼吸與思緒放緩，身體的物理緊張（如肩膀與手臂）會隨之產生連動性的放鬆反應。</li>
+<li>藉由想像心靈處於湖面中心並觀察漣漪擴散，可以建立起一種保護性的心理屏障，將白天的重擔與雜音隔絕在外。</li>
+<li>當一個人不再追逐時間或催促自己時，時間會從單向的消耗轉變為一種正向的回饋與能量積累。</li>
+<li>透過將注意力帶回身體末梢（如手腳感官）並配合呼吸，能協助意識從虛幻的思緒流轉中安全地降落回現實的安定狀態。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·15</span>
+            <span class="ep-title">慢跑裡的靜坐</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>人生旅程猶如一場長程馬拉松，從初期的衝勁到中途的疲憊，慢跑的體驗揭示了生命並非短跑衝刺，而是尋找個人節奏的過程。在極限邊緣學會調整呼吸與傾聽內心，能讓人遇見更堅定的自我。跑步的孤獨感實則是與內在力量建立親密連結的契機，透過跨越體能與心靈的關卡，能突破原有限制並獲得成長。生命不應急於追尋終點，當專注於當下的每一個腳步與呼吸時，每一步路本身即是風景。這種與自己重逢的過程，讓人在面對生活挑戰時能保有內在的安定，最終發現自己比想像中更強大。</p>
+              <div class="ep-timing">時長 9 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>人生的意義不在於抵達特定的終點，而是在專注於呼吸與腳步的過程中，不斷與真實的自己重逢。</li>
+<li>捨棄短跑式的衝刺思維，透過放慢腳步與調整呼吸來建立個人節奏，是支撐生命長跑並走得更遠的關鍵策略。</li>
+<li>處於極限邊緣的痛苦與懷疑是自我突破的契機，跨越心靈關卡後所獲得的韌性能轉化為應對人生挫折的強大力量。</li>
+<li>孤獨是生命旅程的本質，但也唯有在無人能替代的過程中，才能發現內在力量是唯一且最親近的陪伴。</li>
+<li>靜坐與慢跑的共通機制在於「覺察」，透過傾聽身體與心靈的訊號，能讓人在喧囂的外在環境中回歸最真實的安定存在。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1</span>
+            <span class="ep-title">S1_17 (誤刪未備份描述)</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>當個人付出巨大努力卻未見預期成果時，往往會陷入自我懷疑與消極情緒，甚至產生被宇宙遺忘的錯覺。這種落差感並非代表失敗或能力不足，而是靈魂藍圖中的一種提醒，要求我們檢視努力的方向是否偏離真實自我，或僅是在迎合他人期待。努力的過程如同種子在土裡發芽，雖然肉眼暫時不可見，但能量正在深處累積，需要時間與耐心等待時機成熟。透過接納失望情緒、停止與他人盲目比較，並在等待中維持對自己的信任，能將這段停滯期轉化為磨練心性的契機。最終，所有的付出並未消失，而是正以看不見的方式緩慢開花，收穫終將在與宇宙節奏對齊時如約而至。</p>
+              <div class="ep-timing">時長 7 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>努力卻不見成果並不代表失敗或能力不足，而是靈魂在提醒個體檢視當前的努力方式是否符合真實的內在節奏。</li>
+<li>每個人都擁有獨特的靈魂藍圖與人生功課，眼前的困境往往是為了換取未來更大的收穫而必須經歷的磨練。</li>
+<li>盲目迎合他人期待或偏離靈魂本質的努力，如同往錯誤方向划船，只會讓自己與真正的目標漸行漸遠。</li>
+<li>成果的顯現需要經歷能量累積的「等待期」，如同種子在土裡發芽，肉眼不可見的階段並不代表沒有進展。</li>
+<li>習慣性與他人比較會導致內在能量不斷外洩，進而讓人更難察覺並感受自己已獲得的微小收穫。</li>
+<li>在持續行動的同時保持等待並依然相信自己，是磨練心智與穩固心性的關鍵時刻。</li>
+<li>坦然承認失望與難過等負面情緒，是與宇宙能量對齊、重新找回內在力量的第一步。</li>
+<li>所有的努力並不會消失，而是轉化為看不見的養分，在靈魂藍圖預設的時機點到來時才會開花結果。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S1E18</span>
+            <span class="ep-title">S1E18_當我們被讚美時，要如何保持清醒？</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>真實自我的追尋往往受困於外界的評價與投射，透過一則古代男子詢問妻妾與賓客誰最英俊的寓言，揭示了讚美背後隱藏的愛、害怕與尊敬等不同動機。愛雖然溫暖卻不客觀，害怕導致順從而非真心，尊敬則僅是他人眼中的形象，這些聲音若缺乏覺知，便容易讓人活在幻象中。真正的價值並非來自外界定義，而是源於能否看見並接納真實的自己。讚美應被視為禮物而非定義自我的鏡子，唯有安住在內心的真實，才能在嘈雜的世界中保持不動搖的力量，與宇宙最真誠的頻率共振。</p>
+              <div class="ep-timing">時長 7 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>外界的讚美往往源於愛、害怕或尊敬等特定動機，而非客觀事實的全然反映。</li>
+<li>真正的修行在於具備覺知力，能微笑接納正面評價卻不讓其定義自身的全部價值。</li>
+<li>讚美應被視為一份情感禮物而非確認自我的鏡子，過度依賴他人的投射容易讓人活在幻象之中。</li>
+<li>核心價值的建立來自於能否看見、接受並喜歡那個不加修飾的真實自己。</li>
+<li>當個人能夠安住在真實的頻率時，內在的穩定力量將使外在環境的嘈雜與動盪無法輕易動搖心境。</li>
+<li>生命中的重逢與角色變遷皆是宇宙的提醒，旨在引導人們剝離身份標籤，回歸最真誠的心。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·18</span>
+            <span class="ep-title">離開，為了更真實的回來</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>這段為期三個月的事業停擺，是一場重新找回自我與學習愛自己的深刻旅程。長期處於「空踩飛輪」般的盲目努力中，才察覺過去的動力源於對失敗的恐懼以及迎合他人期待的壓力，而非內在初衷。透過刻意的靜止，心靈如混濁池水般重新沉澱，進而體悟到「乾淨的努力」應建立在對得起自己，而非討好他人或追求外部肯定。這次回歸象徵著靈魂重新回到身體，帶著成熟與平靜的穩定感重新投入工作。不再急於被看見或尋求認同，而是以真誠作為橋樑，在找回初心的基礎上讓自己慢慢發光，展現出內在穩定後的真實力量。</p>
+              <div class="ep-timing">時長 6 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>努力的品質取決於背後的動機——唯有過濾掉「恐懼」與「他人期待」，將其轉化為出於「愛」的純粹動力，才能避免陷入心理空轉的消耗。</li>
+<li>事業與工作往往是內在狀態的誠實鏡像，當個人初衷與行動產生偏離時，現實層面的停滯其實是宇宙促使個體重新對準核心價值的溫柔提醒。</li>
+<li>在根基尚未站穩時盲目追求進度，會使努力演變成一種防禦性的補償行為，此時「停下來」比「再撐一下」更需要勇氣且更具建設性。</li>
+<li>刻意的靜止並非浪費時間，而是一個讓焦慮與雜質沉澱的必要過程，如同混濁的水靜置後方能看清底層的真實需求與自我本質。</li>
+<li>真正的專業成熟體現於從「渴望被看見」與「討好他人」的外部驅動，轉向由內而外的穩定感，使真誠取代肯定成為與外界連結的橋樑。</li>
+<li>暫時離開熟悉的環境是為了看清真正想要留下的價值，這種抽離能讓靈魂重新回到身體，使回歸不再是重啟，而是帶著平靜進入更高階的現實。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·19</span>
+            <span class="ep-title">當宇宙替你重新排程</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>生活中的粗心、延誤或計畫被打亂，往往是宇宙與守護天使在更高頻率中為人調整路線的溫柔介入。透過朋友接連忘記鑰匙與磁扣、自己因沉迷追劇忘記接送約定，以及對方突發經痛而取消行程等一連串巧合，展現出「不順遂」其實是為了避開潛在風險的保護機制。真正的靈性實踐在於當事情不照計畫進行時，仍能保持信任並相信一切都是最好的安排。這種「被宇宙接住」的覺知，能讓人將生活中的小插曲視為重新排程的契機，在被迫停下腳步時，以微笑接納那份替靈魂鋪路的無聲守護，從而在人生的每個角落感受到不孤單的溫暖力量。</p>
+              <div class="ep-timing">時長 6 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>生活中的粗心、延誤或小失誤，往往是高頻率能量介入的結果，旨在為個體調整人生路線並避開潛在的負面事件。</li>
+<li>真正的信任並非指事事順遂，而是在計畫被打亂時，依然能保持平靜並相信當下的安排具有其正向意義。</li>
+<li>宇宙的運作節奏通常與人類預期存在時間差，這種延遲往往是為了鋪設一條更安全且符合靈魂需求的道路。</li>
+<li>靈性實踐的真諦不在於特定的儀式或冥想，而是在被迫停下腳步的瞬間，仍能感受到被守護的安定感。</li>
+<li>突如其來的身體不適或遺忘約定，可能是宇宙用最溫柔的方式，讓人避開不該遇見的危險瞬間。</li>
+<li>接受「事情不如預期也很好」的心態，能將生活中的阻礙轉化為一種柔軟的守護力量。</li>
+<li>當世界過於嘈雜或計畫受阻時，回歸內心的寧靜是與宇宙守護能量重新連結的關鍵。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·20</span>
+            <span class="ep-title">走出悲傷的那一刻，我看見靈魂的勇氣</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>小 S 在金鐘獎復出的身影，映照出靈魂在悲傷中依然選擇前行的勇氣。大 S 與小 S 之間如拿鐵般密不可分的連結，揭示了當深層情感被抽離時，靈魂所經歷的拉扯與蛻變。這種失去並非單純的終結，而是「靈魂藍圖」中的必修課，旨在引導個體從依賴轉向獨立存在。靈魂真正的成長不在於擁有一切，而是在一無所有時仍相信自己值得被光照見。每一次的落淚與停頓都是宇宙在淨化記憶，讓人在空無中重新編織命運。真正的完整並非毫無裂痕，而是在裂縫中看見光，將悲傷轉化為更深刻的愛，並在重組過程中實現靈魂的重生。</p>
+              <div class="ep-timing">時長 7 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>重新開始的核心動力並非源於強大的意志力，而是一顆願意再次投入愛與感知的勇氣。</li>
+<li>生命中的失去與抽離並非單純的匱乏，而是靈魂為了促使個體學會獨立行走、愛與存在的必要蛻變。</li>
+<li>靈魂真正的成長不在於擁有一切，而是在經歷極致的匱乏後，依然堅信自己值得被愛與被光照見。</li>
+<li>孤單與被推離的經驗是靈魂藍圖中的刻意安排，旨在引導個體從依附關係中撤回，重新站回自我的中心。</li>
+<li>宇宙從不曾奪走任何事物，它透過溫柔的減法讓過客離去，藉此顯化那些從未離開且真正屬於個體的愛。</li>
+<li>生命的完整並非追求完美無瑕，而是在經歷破碎與裂縫時，仍具備從縫隙中看見光芒的能力。</li>
+<li>當個體感受到精神崩潰或停滯不前時，那往往不是失敗的終結，而是靈魂正在進行深度重組與重生的轉化過程。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·21</span>
+            <span class="ep-title">為什麼靈魂要選擇痛</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>人生並非隨機的命運安排，而是靈魂在更高層次預先設定的學習藍圖。痛苦並非懲罰，而是靈魂發出的邀請，旨在引導個體透過艱難的生命經驗，如被遺棄、拒絕或誤解，去開展更深層的慈悲、智慧與愛。痛楚作為最誠實的老師，能迫使人停下腳步，從頭腦的邏輯轉向心靈的覺知，讓人看見逃避的真相並學會謙卑。雖然靈魂設計了生命中的重要轉折與低谷，但人仍保有自由意志，可選擇以「覺察」而非「抗拒」來面對傷痛，將輪迴的苦難轉化為進化的契機。當個體開始探尋痛苦背後的訊息時，便能從單純的生存邁向清醒的活著，最終在淬鍊中找回內在清明且堅定的力量。</p>
+              <div class="ep-timing">時長 8 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>人生並非隨機的命運安排，而是靈魂在更高層次為自己設定的學習藍圖，旨在透過特定經驗達成自我覺醒。</li>
+<li>痛苦並非懲罰，而是一種邀請靈魂回歸真實狀態的機制，讓人停下慣性的頭腦運作並學會謙卑。</li>
+<li>選擇艱難人生劇本的往往是成熟的靈魂，他們透過經歷遺棄、拒絕或誤解等強烈功課，來淬鍊出更深層的慈悲與智慧。</li>
+<li>真正的成長與轉化通常發生在崩潰與失落的低谷時刻，而非順遂平穩的時期，因為困境能迫使人卸下完美的偽裝。</li>
+<li>負面經驗如誤解、拒絕與失去，本質上都是「愛的變形」，是為了讓人透過對立面的體驗來深刻理解接納與珍惜的價值。</li>
+<li>靈魂藍圖雖設定了關鍵的時間點與生命事件，但自由意志決定了面對傷痛的方式：抗拒導致輪迴，而覺察則能促成生命的進化。</li>
+<li>當個體開始探詢痛苦背後的訊息時，便標誌著從單純的生存狀態轉向清醒活著的覺醒起點。</li></ul></div>
+            <div class="ep-block"><h4>聽眾留言 · 1 則</h4>
+                <div class="ep-comment">
+                  <p>書：叩問生死：探索人生目的 可以看</p>
+                  <div class="ep-comment-who">Ling <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div></div>
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·22</span>
+            <span class="ep-title">我們不是複製，我們是新的開始</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>原生家庭並非抽象概念，而是體現在語氣、情緒與愛人方式中的生活實踐。孩童透過模仿父母的溝通與道歉來建構世界觀，因此成人的覺察是轉化教養品質的關鍵。即便在溫暖環境成長，仍可能承襲傳統「否定式」教養導致的自我懷疑。透過在互動中停頓自省，區分引導與控制，父母能停止傷害傳承，用愛改寫命運。對於曾在情緒壓力或忽視中長大的個體，承認脆弱並非否定過去，而是透過溫柔對待當下的自己，從複製模式轉向新的生命起點。當個人願意多愛自己一點，便開始從無意識的行為複製中鬆綁，讓愛成為改寫生命腳本的核心力量。</p>
+              <div class="ep-timing">時長 7 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>原生家庭並非抽象的心理學概念，而是具體體現在個人說話語氣、情緒表達及愛人方式中的日常實踐。</li>
+<li>孩童的行為問題往往是成人未曾言說之生命故事的具體呈現，成人的自我改變能直接帶動孩子的轉變。</li>
+<li>父母因擔憂孩子驕傲而採取的否定式教育，會轉化為孩子內在不信任自己的陰影，並在成年後無意識地複製相同的語言模式。</li>
+<li>育兒過程是一面映照自我的鏡子，透過在開口前自省話語是在「建構」還是「削弱」孩子，能有效中斷傷害的代際傳遞。</li>
+<li>拒絕複製父母的負面行為並非否定過去，而是透過覺察與鬆開舊有模式，用愛重新改寫個人與家庭的命運。</li>
+<li>溫柔對待孩子的過程同時也是療癒自我的契機，藉由給予孩子柔軟的愛，能逐步抱回並修復那個曾經受傷的內在小孩。</li>
+<li>成長過程中所承受的大人情緒、沉默或忽略並非孩子的責任，接納這份脆弱並努力成為溫柔的人，本身就是一種強大的堅強。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·23</span>
+            <span class="ep-title">覺察後的愛，是力量</span>
+            <span class="ep-meta">2026·04·09</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>原生家庭的教養模式往往在無意識中複製到下一代，透過覺察能中斷這種負面循環。以孩子在課堂上渴望被老師看見的失落感為例，這反映了大人內心深處對肯定與被愛的渴求。當父母能辨識出這些情緒背後的需求，而非僅是安撫表面的行為，便能從「追求被看見」的價值觀中解脫，轉而給予孩子無條件的接納。覺察並非要求完美，而是讓大人看見自己的恐懼與孩子的真實需求，透過適時的停頓與理解，停止將未處理的心理創傷轉嫁給下一代，進而建立更溫柔且自由的親子關係。</p>
+              <div class="ep-timing">時長 13 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>育兒過程是父母內在小孩的鏡像，當孩子的情緒反應觸發父母強烈的不適感時，往往揭示了父母自身尚未療癒的童年創傷正在被複製。</li>
+<li>真正的覺察並非要求壓抑嫉妒或失落等負面情緒，而是透過這些情緒看見背後「渴望被愛與被看見」的真實需求。</li>
+<li>停止複製原生家庭模式的關鍵，在於父母能否意識到自己是否正在傳遞「唯有表現良好才能被看見」的錯誤價值觀。</li>
+<li>相比於提供解決問題的技巧，直接同理孩子的情緒並肯定其「存在本身即有價值」，更能有效建立孩子的內在安全感。</li>
+<li>覺察的最終目的不是追求成為完美的父母，而是透過停止自我傷害與自我苛責，讓孩子不必再承擔父母未處理完的情緒包袱。</li>
+<li>高敏感特質是一種天生的感知天線，若未經引導，容易讓孩子陷入透過他人眼光來定義自我價值的惡性循環。</li>
+<li>當大人願意在育兒中停下來進行自我對話，區分哪些是自己的恐懼、哪些是孩子的需求，便是打破代際創傷傳遞的轉捩點。</li></ul></div>
+            
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E7</span>
+            <span class="ep-title">S2E7_病痛讓我們學習放下</span>
+            <span class="ep-meta">2026·04·10</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>癌症治療過程中的身心磨練，核心在於學習放下執念與接納痛苦。化療副作用與腫瘤壓迫導致的持續性劇痛，已成為生活常態，迫使患者在體力極限下，必須做出與幼子隔離的艱難取捨，藉此練習割捨最深層的情感依戀。透過懺悔與內省，將關注點從外界評價回歸自身，不僅能減輕對病痛的恐懼，更能將對抗疾病的過程轉化為靈魂成長的契機。這種接受身體現狀、與病痛共處的態度，將原本的生命困境昇華為無私奉獻的修煉，展現出在極端逆境中尋找內在力量的堅韌。</p>
+              <div class="ep-timing">時長 21 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>接受病痛作為身體的一部分，而非將其視為外在的對抗對象，能有效降低恐懼感並減少怨天尤人的情緒，實現與身體的共處。</li>
+<li>在極限狀態下，為了長期的陪伴與照顧能力，必須學會放下對當下執著的取捨，透過暫時的隔離來換取未來的安全與穩定。</li>
+<li>懺悔的核心價值在於將能量回歸自身，透過深層的反省來停止向外歸咎，從而獲得重新出發的心理韌性。</li>
+<li>真正的無私奉獻應剝離對外界認同與評價的渴求，回歸到純粹的自我實踐，而非基於交換條件的良善。</li>
+<li>將病痛視為靈魂進化的契機，能將負面體驗轉化為提升生命高度的動力，理解困難的出現往往是靈魂成長的必要過程。</li>
+<li>當常規治療遭遇瓶頸時，透過液態切片進行基因突變檢測，是提升醫療決策效率與精準度的關鍵手段。</li></ul></div>
+            <div class="ep-block"><h4>聽眾留言 · 2 則</h4>
+                <div class="ep-comment">
+                  <p>祝福平安順心</p>
+                  <div class="ep-comment-who">mi85045 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>🩷🩷🩷🫂🫂🫂</p>
+                  <div class="ep-comment-who">Tai Li Hong <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div></div>
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2E8</span>
+            <span class="ep-title">S2E8_滿滿的感恩</span>
+            <span class="ep-meta">2026·05·12</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>罹患癌症的治療過程不僅是生理挑戰，更是心靈韌性的考驗。面對化療帶來的極度虛弱與疼痛，家庭支持成為支撐生存意志的核心力量。婆家提供的生活照料減輕了育兒負擔，讓身心得以喘息；年幼兒子對母親健康的擔憂與依賴，轉化為必須堅強活下去的強大動力；而對母親的孝心與責任感，則進一步強化了戰勝病魔的決心。透過分享這些親情連結，展現了在黑暗中尋找勇氣的過程，強調唯有將感恩轉化為行動，才能在艱難的治療旅程中堅持到底，為所愛之人持續付出。</p>
+              <div class="ep-timing">時長 22 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>表達感恩不僅是情感抒發，更是轉化為勇氣與幸福感的心理機制，能有效支撐患者度過極度虛弱的治療期。</li>
+<li>面對重症時，生存動力的來源會從單純的「照顧子女」擴展至「對父母的責任」，意識到自己是父母唯一的精神支柱，能產生更強大的求生意志。</li>
+<li>兒童對家長病情的感知往往透過隱喻表達恐懼，透過與孩子建立明確的承諾與信任機制，能有效緩解其對分離的焦慮與不安全感。</li>
+<li>在身體機能極度受限時，將照護責任委託給家庭後盾，是保存患者心靈能量、避免精神崩潰的必要策略。</li>
+<li>精神層次與心靈支持是治療過程中的關鍵支柱，其重要性與醫療手段同等，能直接影響患者對抗化療副作用的耐受力。</li>
+<li>透過向孩子誠實溝通病情與治療進度，能將疾病轉化為孩子的人生功課，引導其以正向態度面對生命的自然過程，而非陷入恐懼。</li></ul></div>
+            <div class="ep-block"><h4>聽眾留言 · 3 則</h4>
+                <div class="ep-comment">
+                  <p>感謝你的分享 讓我知道患者的心情 知道原來一路走來不容易 不論有多少人聴到你的分享 你的善舉已經在宇宙中留下足跡 你的勇敢鼓勵了所有人</p>
+                  <div class="ep-comment-who">Ling <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>很多人等妳回來喔～</p>
+                  <div class="ep-comment-who">Wednesday Liu <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>謝謝你，我會感恩的</p>
+                  <div class="ep-comment-who">Natasha <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div></div>
+          </div>
+        </details>
+        
+
+        <details class="ep">
+          <summary class="ep-summary">
+            <span class="ep-code">S2·26</span>
+            <span class="ep-title">身體是很渺小還是很強大？</span>
+            <span class="ep-meta">2026·05·26</span>
+          </summary>
+          <div class="ep-detail">
+            <div class="ep-block">
+              <h4>本集摘要</h4>
+              <p>住院化療期間，身體機能的劇烈衰退與疼痛管理成為核心挑戰。從無法自理生活、被迫使用尿布帶來的自尊心衝擊，到免疫療法引發的忽冷忽熱與椎骨劇痛，這些經歷深刻考驗著意志。面對難以忍受的疼痛，除了依賴嗎啡緩解，更需透過深層呼吸調節心境，將對抗疼痛轉化為安然接受的修煉。儘管治療過程伴隨孤獨與挫折，但透過家人支持與正念練習，在極度不適中仍能尋求靈性成長。這段真實的抗癌紀錄，不僅是醫療過程的分享，更是如何在病痛中與自我共處、維持生命韌性的深刻體悟。</p>
+              <div class="ep-timing">時長 19 分</div>
+            </div>
+            <div class="ep-block"><h4>她想留下的話</h4><ul><li>面對癌症帶來的極致疼痛，與其試圖「克服」疼痛，不如轉向「安然接受」並將其交託，將專注力回歸到唯一可控的呼吸上，是應對身心崩潰的關鍵心法。</li>
+<li>住院化療與門診化療的核心差異在於醫療介入的精準度，對於病情複雜或身體機能脆弱的患者，住院治療能提供更即時的病情監控與不適調整。</li>
+<li>失去基本生理自理能力（如需依賴尿布）是癌症患者心理防線的重大衝擊，這種對尊嚴底線的挑戰，往往比身體上的病痛更具摧毀性，需要經歷深刻的心理調適。</li>
+<li>在癌症治療過程中，突破性疼痛的緩解極度依賴嗎啡等強效止痛藥，患者必須在藥物依賴的擔憂與緩解劇痛的現實需求之間，建立對醫療團隊的完全信任。</li>
+<li>紀錄個人抗癌歷程時，真實呈現負面情緒與脆弱感，比單純傳遞正能量更能與聽眾建立深層連結，因為真實的生命體驗本身即具有療癒價值。</li>
+<li>輔助性療法（如能量調整）在常規醫療之外，能為承受高強度化療副作用的患者提供顯著的身體舒緩與心理慰藉，成為抗癌過程中的重要支持系統。</li>
+<li>癌症治療不僅是生理的抗爭，更是一場靈性成長的過程，透過將疼痛視為一種特殊的生命體驗，能幫助患者在極端困境中尋找內在的平靜與韌性。</li></ul></div>
+            <div class="ep-block"><h4>聽眾留言 · 24 則</h4>
+                <div class="ep-comment">
+                  <p>今天，我從你身上學到了一件事。<br>原來真正的勇敢，不是沒有疼痛，而是在疼痛中，依然選擇相信、選擇前進。<br>聽完你的聲音，我也重新找回了自己的力量。<br>那些曾經讓我煩惱的事，沒有消失，但我知道自己可以更勇敢地面對。<br>你正在努力療癒自己，也正在無形中療癒、鼓舞著身邊的每一個人。<br>願這份力量，也回到你身上，陪你一步一步走向康復</p>
+                  <div class="ep-comment-who">林靜佳 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>Hi!想跟你說你的聲音好好聽～身邊有家人得過癌症，心路歷程跟你都好像，真心希望你可以一切健康平安，因為你是如此勇敢強大🥰</p>
+                  <div class="ep-comment-who">EJ <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>雖然素昧平生，但是我聽到妳的聲音了。對抗病痛的這條路很辛苦，那怕只有一絲希望，也誠心祝福妳能夠康復。</p>
+                  <div class="ep-comment-who">簡哲 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>謝謝你的分享，好溫柔的聲音，但卻又能感受到你強韌的生命力，希望你一切都好，期待之後的更新🥰</p>
+                  <div class="ep-comment-who">Wen.Ting <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>聲音好溫柔 妳也好努力好努力 辛苦妳了<br>希望一切都能順順利利～加油💪</p>
+                  <div class="ep-comment-who">rm0rm00626 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>妳不是一個人在努力，很多人都在默默為妳加油。願妳今天比昨天舒服一點🙌</p>
+                  <div class="ep-comment-who">臨立會 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>這是我在Spotify 上的第一則留言 獻給你 因為我很期待更新！</p>
+                  <div class="ep-comment-who">Chang Nick <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>謝謝你的分享忍著不舒服，還能說出你的感受，真的很勇敢面對一切</p>
+                  <div class="ep-comment-who">Ling <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>從收聽中，感覺到你的勇氣。這份勇氣也鼓勵我!</p>
+                  <div class="ep-comment-who">Linus <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>謝謝分享心路歷程，期待更新！🥹🙏</p>
+                  <div class="ep-comment-who">DShana <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>ㄧ邊聽妳講話，一邊流淚🥲</p>
+                  <div class="ep-comment-who">快樂多少錢 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>我們都會越來越好的！</p>
+                  <div class="ep-comment-who">Katyli <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>你好勇敢 加油！！🥹</p>
+                  <div class="ep-comment-who">Nata <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>凌晨3點陪我加班💛</p>
+                  <div class="ep-comment-who">anios <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>妳很棒🫂，加油～</p>
+                  <div class="ep-comment-who">YJ <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>謝謝你的分享❤️</p>
+                  <div class="ep-comment-who">Minako Tseng <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>謝謝妳的勇敢。</p>
+                  <div class="ep-comment-who">Yea168 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>心很強大❤️</p>
+                  <div class="ep-comment-who">Lin Chia Chun <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>辛苦你了🥺</p>
+                  <div class="ep-comment-who">E <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>加油加油</p>
+                  <div class="ep-comment-who">迷途小書僮 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>你好棒👍</p>
+                  <div class="ep-comment-who">Susie Chao <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>加油</p>
+                  <div class="ep-comment-who">曾怡瑄 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>🫂</p>
+                  <div class="ep-comment-who">Zoe Huang <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div>
+                <div class="ep-comment">
+                  <p>❤️～</p>
+                  <div class="ep-comment-who">陳厚梨 <span class="msg-sep">·</span> <svg class="pi pi-small"><use href="#icon-spotify"/></svg> Spotify</div>
+                </div></div>
+          </div>
+        </details>
+        
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <section class="section-plain" id="idx">
+    <div class="section-inner">
+      <div class="section-roman">III</div>
+      <div class="section-heading">
+        <span class="h">留言者索引</span>
+        <span class="sub">111 位 · 依姓氏排序</span>
+      </div>
+      <div class="idx-grid">
+        
+    <div class="idx-item">
+      <span class="idx-name">39483883</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">A</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Alanyulemon0615</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Alice Huang</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">An Ting Huang</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Angus</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Bk sn</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Bubble Shadow C.</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">CMW</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Chanel 香奈</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Chang Nick</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">DShana</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Dana</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Ding117</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Doreen</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">E</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">EJ</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Emily</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">J</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Jennius</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Jin君</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Johnny runninng</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Johnnytedd</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Jun</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Kai</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Katyli</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Kellen</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Kikumama</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Letterchen</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Life</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Lin Chia Chun</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Linda</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Ling</span>
+      <span class="idx-count">Sp · 3<span class="idx-total">3</span></span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Linus</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Luna</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Maggie／H</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Mana</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Minako Tseng</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Nata</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Natasha</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Niko</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Nini</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Niouniou326</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Nmjui</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Qqqqkkoij</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">QweruIjfbskqijabzbz</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Rogerghffjd</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Ronytsai</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Shane</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Simon1646</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Sui Xei</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Sun</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Susie Chao</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Sylvia</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Tai Li Hong</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Titianut</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Wednesday Liu</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Wen.Ting</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">YJ</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Yan6363</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Yea168</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Yen</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Ysp</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">Zoe Huang</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">anios</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">cloudypppp3</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">djsgaubskxhzkb</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">hopelessannie</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">lolFeral</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">lpclpcc</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">mi85045</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">rm0rm00626</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">sophiaqqlin</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">wtlua</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">yeaaaaaaaaahs</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">yiii021</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">亮</span>
+      <span class="idx-count">Fs · 3<span class="idx-total">3</span></span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">劉威威先生</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">匿名</span>
+      <span class="idx-count">Fs · 3<span class="idx-total">3</span></span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">半杯咖啡半杯茶</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">半瓶水響叮噹</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">口天口口</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">嚕卡</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">天秤座的CC</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">寶箱開啟太慢</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">嵐</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">幸運小貓</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">彤</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">快樂多少錢</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">捌零壹壹壹捌</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">摸摸モモ</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">新聞工作者</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">方</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">曾家打氣團 ，加油💪加油💪加油</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">曾怡瑄</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">李mydia</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">林靜佳</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">泡泡小不點</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">滋噗</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">簡哲</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">肥妮朱</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">臨立會</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">芷平</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">許帕克</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">豆腐</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">身兼數職的鏟屎官</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">迷途小書僮</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">閃退王978</span>
+      <span class="idx-count">Ap · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">阿竣</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">陳厚梨</span>
+      <span class="idx-count">Sp · 1</span>
+    </div>
+    
+
+    <div class="idx-item">
+      <span class="idx-name">鴨子</span>
+      <span class="idx-count">Fs · 1</span>
+    </div>
+    
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOPHON -->
+  <section class="section-plain">
+    <div class="colophon">
+      <div class="section-roman">IV · 冊末</div>
+      <h3>關於這冊</h3>
+      <div class="divider"></div>
+      <p>
+        本冊由 Firstory 團隊為《寂光知心》主持人 Dai Ying 編製，把聽眾留下的話與節目本身一起收攏起來。
+      </p>
+      <p>
+        留言來自 Firstory、Apple Podcasts、Spotify 三個平台。節目摘要與重點內文由音檔轉錄逐字稿後整理而成。
+      </p>
+      <p>
+        本冊所收錄的節目、摘要與逐字稿，權利屬於 Dai Ying；留言原文之權利，屬於各留言者。
+      </p>
+      <div class="divider"></div>
+      <p>
+        資料截至 2026 年 7 月 3 日<br>
+        共 117 則留言 · 32 集節目 · 111 位留言者
+      </p>
+      <div class="stamp">寂光知心 · 2026·07·03</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function() {
+  var scroller = document.getElementById('scroller');
+  var progress = document.getElementById('progress');
+  var tabs = document.querySelectorAll('.topnav__tabs a');
+
+  function updateProgress() {
+    var max = scroller.scrollHeight - scroller.clientHeight;
+    if (max <= 0) return;
+    var pct = scroller.scrollTop / max * 100;
+    progress.style.width = pct + '%';
+  }
+  scroller.addEventListener('scroll', updateProgress, {passive: true});
+  updateProgress();
+
+  // Anchor links: scroll target inside scroller
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({behavior: 'smooth', block: 'start'});
+        history.replaceState(null, '', '#' + id);
+      }
+    });
+  });
+
+  // Keyboard nav
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'j' || e.key === ' ') {
+      e.preventDefault();
+      scroller.scrollBy({top: window.innerHeight * 0.9, behavior: 'smooth'});
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'k') {
+      e.preventDefault();
+      scroller.scrollBy({top: -window.innerHeight * 0.9, behavior: 'smooth'});
+    }
+  });
+})();
+
+function toggleTheme() {
+  var root = document.documentElement;
+  var current = root.getAttribute('data-theme') || 'light';
+  var next = current === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch(e) {}
+}
+// Restore theme
+try {
+  var saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+} catch(e) {}
+</script>
+
+</body>
+</html>
